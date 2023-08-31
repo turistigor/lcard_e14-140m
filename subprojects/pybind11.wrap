@@ -1,0 +1,9 @@
+[wrap-git]
+directory = pybind11-2.10.3
+url = https://b.1440.space/scm/trdpart/pybind11.git
+revision = v2.10
+
+[provide]
+pybind11 = pybind11_dep
+
+
