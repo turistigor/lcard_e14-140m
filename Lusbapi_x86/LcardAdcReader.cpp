@@ -1,4 +1,4 @@
-#include "LcardAdcReader.h"
+#include <LcardAdcReader.h>
 #include <iostream>
 
 LcardAdcReader::LcardAdcReader()

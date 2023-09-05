@@ -5,7 +5,7 @@
 	// ---------------------------- COMMON PART ---------------------------------
 	// --------------------------------------------------------------------------
 	#include <windows.h>
-	#include "LusbapiTypes.h"
+	#include <LusbapiTypes.h>
 
 	// версия библиотеки
 	#define 	VERSION_MAJOR_LUSBAPI 			(0x3)		// только одна цифра
