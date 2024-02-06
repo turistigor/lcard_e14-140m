@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <objbase.h>
 #include <array>
+#include <memory>
 
 #include <ioctl.h>
 #include <ifc_ldev.h>

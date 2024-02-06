@@ -21,9 +21,9 @@ To work with the project, you will need to install:
 
 CMake and Meson are used to build the project
 
-| Build system  | Version |
-|---------|----------|
-| Meson  | 1.0.0    |
+| Build system | Version |
+|--------------|---------|
+|     Meson    |  1.0.0  |
 
 
 ### Installing and Configuring Meson
@@ -38,15 +38,16 @@ You can install Meson using the installer by downloading it from the link:
 - [Meson 1.0.0](https://github.com/mesonbuild/meson/releases/tag/1.0.0)
 
 
-
-
 ### Installing requirements
 
-You should also install python 3 dependencies:
-
+You should also install:
+- python 3 dependencies:
 ```
 pip install oyaml pyzpaq
 ```
+- OS driver:
+    - windows: https://www.lcard.ru/download/lcomp.exe
+    - linux: ???
 
 ## Build
 

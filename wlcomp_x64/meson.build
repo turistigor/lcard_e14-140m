@@ -41,5 +41,5 @@ py.extension_module('lcard',
     sources: [src, src_pybind],
     include_directories: inc,
     subdir: current_dir,
-    dependencies : [deps, pybind11_dep]
+    dependencies : [deps, pybind11_dep,  dependency('python3')]
 )
