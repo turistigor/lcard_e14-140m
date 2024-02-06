@@ -1,5 +1,7 @@
+.vscode
 Debug/
 x64/
 .vs/
 *.filters
 *.user
+*__pycache__*

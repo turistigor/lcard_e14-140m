@@ -35,11 +35,12 @@ src_pybind = 'Pybind.cpp'
 # Добавим python
 pymod = import('python')
 py = pymod.find_installation('python3')
+py3_dep = py.dependency()
 
 py.extension_module('lcard',
     install: true,
     sources: [src, src_pybind],
     include_directories: inc,
     subdir: current_dir,
-    dependencies : [deps, pybind11_dep,  dependency('python3')]
+    dependencies : [deps, pybind11_dep,  py3_dep]
 )
