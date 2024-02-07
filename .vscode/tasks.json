@@ -1,0 +1,54 @@
+{
+	"version": "2.0.0",
+	"windows": {
+		"options": {
+			"shell": {
+				"executable": "cmd.exe",
+				"args": [
+					"/C",
+					"\"${env:programfiles}/Microsoft Visual Studio/2022/Community/VC/Auxiliary/Build/vcvars64.bat\"",
+					"&&"
+				]
+			},
+		}
+	},
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "setup",
+			"command": "meson",
+			"args": [
+				"setup",
+				"build",
+			],
+            "options": {"env": {"PYTHONUTF8": "0"}},
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+            "dependsOn":["clean"]
+		},
+        {
+			"type": "shell",
+			"label": "clean",
+			"command": "rm",
+			"args": ["-rf", "build"],
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+		},
+        {
+			"type": "shell",
+			"label": "compile",
+			"command": "meson",
+			"args": [
+				"compile", "-C", "build"
+			],
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+		},
+    ]
+}

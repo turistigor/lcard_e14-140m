@@ -1,0 +1,9 @@
+{
+    "C_Cpp.default.includePath": [
+        "./wlcomp_x64/include",
+        "./wlcomp_x64"
+    ],
+    "files.associations": {
+        "array": "cpp"
+    }
+}
