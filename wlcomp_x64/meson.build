@@ -37,10 +37,11 @@ pymod = import('python')
 py = pymod.find_installation('python3')
 py3_dep = py.dependency()
 
+# pyd-файл
 py.extension_module('lcard',
     install: true,
     sources: [src, src_pybind],
     include_directories: inc,
     subdir: current_dir,
-    dependencies : [deps, pybind11_dep,  py3_dep]
+    dependencies: [deps, pybind11_dep, py3_dep]
 )

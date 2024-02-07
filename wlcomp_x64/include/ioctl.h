@@ -1,5 +1,7 @@
 #pragma once
 
+// Manual with comments: https://www.lcard.ru/download/examples/lcomp/manual.pdf
+
 #define NONE  0 // no board in slot
 #define L1250 1 // L1250 board
 #define N1250 2 // N1250 board (may be not work)
@@ -169,7 +171,7 @@ typedef struct __SLOT_PARAM
    typedef struct _ASYNC_PARAM_
     : public DAQ_PAR
    {
-      double   dRate;
+      double dRate;
       ULONG Rate;
       ULONG NCh;
       ULONG Chn[128];
@@ -310,43 +312,53 @@ typedef struct __SLOT_PARAM
    } DAC_PAR, *PDAC_PAR;
 
 
-
-
    typedef struct _ADC_PARAM_U_0
     : public DAQ_PAR
    {
-      ULONG AutoInit;
-      double dRate;
-      double dKadr;
-      double dScale;
-      ULONG Rate;
-      ULONG Kadr;
-      ULONG Scale;
-      ULONG FPDelay;
-      ULONG SynchroType;
-      ULONG SynchroSensitivity;
-      ULONG SynchroMode;
-      ULONG AdChannel;
-      ULONG AdPorog;
-      ULONG NCh;
-      ULONG Chn[128];
-      ULONG IrqEna;
-      ULONG AdcEna;
-   } ADC_PAR_0, *PADC_PAR_0;
+      ULONG AutoInit;           // флаг указывающий на тип сбора данных 0-однократный, 1-циклический;
+      double dRate;             // частота опроса каналов в кадре (кГц);
+      double dKadr;             // интервал между кадрами (мс);
+      double dScale;            // масштаб работы таймера для 1250 или делителя для 1221;
+      ULONG Rate;               // частота опроса каналов в кадре (в кодах для процессора, вычисляется библиотекой);
+      ULONG Kadr;               // интервал между кадрами (в кодах для процессора, вычисляется библиотекой); 
+      ULONG Scale;              // масштаб работы таймера для 1250 или делителя для 1221 (в кодах для процессора, вычисляется библиотекой); 
+      ULONG FPDelay;            // служебная величина задержки выдачи первого отсчета (вычисляется библиотекой); 
 
+      ULONG SynchroType;        // тип синхронизации;
+      // • 0 - нет синхронизации;
+      // • 1 - цифровая синхронизация старта, остальные параметры синхронизации не используются;
+      // • 2 - по-кадровая синхронизация, остальные параметры синхронизации не используются;
+      // • 3 - аналоговая синхронизация старта по выбранному каналу АЦП;
+      // • для E140 сюда еще можно добавить биты 6 и 7, 6 бит включает внешний clock, 7 бит разрешает трансляцию clock на внешний разъем
+
+      ULONG SynchroSensitivity; // вид синхронизации;
+      // • 0 - аналоговая синхронизация по уровню;
+      // • 1 - аналоговая синхронизация по переходу;
+
+      ULONG SynchroMode;        // режим синхронизации;
+      // • 0 - аналоговая синхронизация по уровню;
+      // • 1 - аналоговая синхронизация по переходу;
+
+      ULONG AdChannel;          // канала,выбранный для аналоговой синхронизации; 
+      ULONG AdPorog;            // пороговое значение для аналоговой синхронизации в коде АЦП;
+      ULONG NCh;                // количество опрашиваемых в кадре каналов;
+      ULONG Chn[128];           // (см. доку, ссылка в начале файла) массив с логическими номерами каналов, слово вида 00000000 XXXXXXXX; 
+      ULONG IrqEna;             // разрешение генерации прерывания от платы (1/0); 
+      ULONG AdcEna;             // разрешение работы АЦП (1/0);
+   } ADC_PAR_0, *PADC_PAR_0;
 
 
    typedef struct _ADC_PARAM_U_1
     : public DAQ_PAR
    {
-      ULONG AutoInit;
-      double dRate;
-      double dKadr;
+      ULONG AutoInit;    // тип сбора данных 0-однократный, 1-циклический;
+      double dRate;      // частота опроса каналов в кадре (кГц);
+      double dKadr;      // интервал между кадрами (мс);
       USHORT Reserved1;
-      USHORT DigRate;  // divider for stream digital input(4 5 6 chan) 0 65535
-      ULONG DM_Ena;    // data marker ena/dis
-      ULONG Rate;
-      ULONG Kadr;
+      USHORT DigRate;    // divider for stream digital input(4 5 6 chan) 0 65535
+      ULONG DM_Ena;      // data marker ena/dis
+      ULONG Rate;        // частота опроса каналов в кадре (в кодах для цифрового автомата); 
+      ULONG Kadr;        // интервал между кадрами (в кодах для цифрового автомата); 
       ULONG StartCnt;    // задержка сбора при старте в количестве кадров
       ULONG StopCnt;     // остановка сбора после количества кадров
       ULONG SynchroType;   // in e20-10 start type
