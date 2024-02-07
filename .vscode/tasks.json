@@ -45,6 +45,7 @@
 			"args": [
 				"compile", "-C", "build"
 			],
+            "options": {"env": {"PYTHONUTF8": "0"}},
 			"problemMatcher": "$msCompile",
 			"group": {
 				"kind": "build",
