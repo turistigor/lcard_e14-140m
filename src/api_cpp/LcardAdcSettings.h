@@ -1,11 +1,69 @@
 #pragma once
 
+#include <stdexcept>
+#include <array>
+
+
+enum SyncType {
+    DIGITAL_SYNC=0,
+    RATE_SYNC,
+    ANALOG_SYNC,
+    NO_SINK,
+};
+
+enum SyncSensitivity {
+    ANALOG_SYNC_BY_LEVEL=0,
+    ANALOG_SYNC_BY_EDGE
+};
+
+enum SyncMode {
+    HIGHER_OR_RISING=0,
+    LOWER_OR_FALLING
+};
+
+enum DataAquisitionType {
+    SINGLE=0,
+    CYCLIC
+};
+
+using ChannelsArray = std::array<uint64_t, 128>;
 
 struct LcardAdcSettings {
     LcardAdcSettings() = delete;
-    explicit LcardAdcSettings(bool auto_init, double drate);
+    explicit LcardAdcSettings(
+        DataAquisitionType samleType,
+        double frameSampleRateKhz,
+        double betweenFramesMs,
+        double timerScale,
+
+        SyncType syncType,
+        SyncSensitivity syncSensitivity,
+        SyncMode syncMode,
+        uint64_t syncChannel,
+        uint64_t syncThrashold,
+
+        uint64_t frameChannelsCount,
+        ChannelsArray channels,
+
+        bool irqEnabled,
+        bool adcEnabled
+    );
     ~LcardAdcSettings() = default;
 
-    bool auto_init;
-    double drate;
+    DataAquisitionType samleType;      // AutoInit
+    double frameSampleRateKhz;       // dRate
+    double betweenFramesMs;           // dKadr
+    double timerScale;                 // dScale
+
+    SyncType syncType;                 // SynchroType
+    SyncSensitivity syncSensitivity;   // SynchroSensitivity
+    SyncMode syncMode;                 // SynchroMode
+    uint64_t syncChannel;              // AdChannel
+    uint64_t syncThrashold;            // AdPorog
+
+    uint64_t frameChannelsCount;      // NCh
+    std::array<uint64_t, 128> channels; // Chn
+
+    bool irqEnabled;                   // IrqEna
+    bool adcEnabled;                   // AdcEna
 };

@@ -1,10 +1,14 @@
-#include <LcardAdcReader.h>
+#include <algorithm>
 #include <iostream>
+
+#include <LcardAdcReader.h>
+
 
 LcardAdcReader::LcardAdcReader(
 	const LcardAdcSettings & settings
 ):
-	settings(settings)
+	settings(settings),
+	bufferSize(32 * this->settings.frameChannelsCount)
 { }
 
 LcardAdcReader ::~LcardAdcReader()
@@ -91,28 +95,38 @@ float LcardAdcReader::adcToBar(SHORT AdcData) const
 	return ((10.0f / 8191.0f) * static_cast<float>(AdcData)) - 0.5f;
 }
 
+#define CAST_SETTING(target_type, setting_name) \
+	static_cast<target_type>(this->settings.setting_name);
+
+#define CAST_SETTING_UINT64(setting_name) CAST_SETTING(uint64_t, setting_name);
+
+
 void LcardAdcReader::initParamADC()
 {
 	// настроим параметры сбора
 	adcPar.t1.s_Type = L_ADC_PARAM;
-	adcPar.t1.AutoInit = this->settings.auto_init ? 1 : 0;
-	adcPar.t1.dRate = this->settings.drate;
-	adcPar.t1.dKadr = 0.01;
-	adcPar.t1.dScale = 0;
-	adcPar.t1.SynchroType = 0;//0
-	adcPar.t1.SynchroSensitivity = 0;
-	adcPar.t1.SynchroMode = 0;
-	adcPar.t1.AdChannel = 0;
-	adcPar.t1.AdPorog = 0;
-	adcPar.t1.NCh = countChanel;
-	adcPar.t1.Chn[0] = 0x20;
-	adcPar.t1.Chn[1] = 0x21;
-	adcPar.t1.Chn[2] = 0x22;
-	adcPar.t1.FIFO = sizeBuffer;
-	adcPar.t1.IrqStep = sizeBuffer;
-	adcPar.t1.Pages = sizeBuffer;
-	adcPar.t1.IrqEna = 1;
-	adcPar.t1.AdcEna = 1;
+	adcPar.t1.AutoInit = CAST_SETTING_UINT64(samleType);  // 1
+
+	adcPar.t1.dRate = this->settings.frameSampleRateKhz;  // 2.9851
+	adcPar.t1.dKadr = this->settings.betweenFramesMs;  // 0.01
+	adcPar.t1.dScale = this->settings.timerScale;  // 0
+
+	adcPar.t1.SynchroType = CAST_SETTING_UINT64(syncType);  // 0
+	adcPar.t1.SynchroSensitivity = CAST_SETTING_UINT64(syncSensitivity);  // 0
+	adcPar.t1.SynchroMode = CAST_SETTING_UINT64(syncMode);  // 0
+	adcPar.t1.AdChannel = this->settings.syncChannel;  // 0
+	adcPar.t1.AdPorog = this->settings.syncThrashold;  // 0
+
+	adcPar.t1.NCh = this->settings.frameChannelsCount;  // 3
+	const auto& channels = this->settings.channels;
+	std::copy(channels.begin(), channels.end(), adcPar.t1.Chn);  // 0x20, 0x21, 0x22
+
+	adcPar.t1.FIFO = this->bufferSize;  // 32 * Количество каналов
+	adcPar.t1.IrqStep = this->bufferSize;
+	adcPar.t1.Pages = this->bufferSize;
+
+	adcPar.t1.IrqEna = CAST_SETTING_UINT64(irqEnabled);  // 1
+	adcPar.t1.AdcEna = CAST_SETTING_UINT64(adcEnabled);  // 1
 }
 
 bool LcardAdcReader::configureAdc()
@@ -140,8 +154,8 @@ bool LcardAdcReader::configureAdc()
 	std::cout << ".......... IsDacPresent " << pd.t5.IsDacPresent << std::endl;
 	std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;	
 
-	DWORD tm = sizeBuffer;
-	status = pI->RequestBufferStream(&tm,L_STREAM_ADC);
+	DWORD tm = this->bufferSize;
+	status = pI->RequestBufferStream(&tm, L_STREAM_ADC);
 	if(status != L_SUCCESS) { 
 		closeADC("Fail RequestBufferStream");
 		return false;

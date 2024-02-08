@@ -1,8 +1,29 @@
-from lcard import LcardAdcE14, LcardAdcE14Settings
+from lcard import LcardAdcE14, LcardAdcE14Settings, DataAquisitionType, SyncType, SyncSensitivity, SyncMode
 
 
 if __name__ == '__main__':
-	settings = LcardAdcE14Settings(True, 2.9851)
+	channels = [0] * 128
+	channels[0] = 0x20
+	channels[1] = 0x21
+	channels[2] = 0x22
+	settings = LcardAdcE14Settings(
+		DataAquisitionType.CYCLIC,
+		2.9851,
+		0.01,
+		0,
+
+        SyncType.DIGITAL_SYNC,
+        SyncSensitivity.ANALOG_SYNC_BY_LEVEL,
+        SyncMode.HIGHER_OR_RISING,
+        0,
+        0,
+
+        3,
+        channels,
+
+        True,
+        True
+	)
 
 	dev = LcardAdcE14(settings)
 	dev.initDriverAdc()
