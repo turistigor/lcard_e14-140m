@@ -39,10 +39,11 @@ private:
 	// Указатель на интерфейс
 	std::unique_ptr<IDaqLDevice> pI;
 
+private:
 	LcardAdcSettings settings;
 
 	// Буффер данных
-	void * buffer = nullptr;
+	void* buffer;
 	uint64_t bufferSize;
 
 	// адрес переменной синхронизации

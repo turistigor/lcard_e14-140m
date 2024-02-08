@@ -4,10 +4,9 @@
 #include <LcardAdcReader.h>
 
 
-LcardAdcReader::LcardAdcReader(
-	const LcardAdcSettings & settings
-):
+LcardAdcReader::LcardAdcReader(const LcardAdcSettings& settings):
 	settings(settings),
+	buffer(nullptr),
 	bufferSize(32 * this->settings.frameChannelsCount)
 { }
 
@@ -64,20 +63,19 @@ void LcardAdcReader::closeADC(std::string msg)
 	std::cout << msg << std::endl;
 
 	// подчищаем интерфейс модуля
-	if (pI)
-	{
+	if (pI) {
 		// Остановили сбор
 		status = pI->StopLDevice(); 
 		if(status != L_SUCCESS) { 
 			std::cout << "Fail StopLDevice" << std::endl;
-		} else{
+		} else {
 			std::cout << "OK is StopLDevice" << std::endl;
 		}
 
 		status = pI->CloseLDevice();
 		if(status != L_SUCCESS) {
 			std::cout << "Fail CloseLDevice" << std::endl;
-		} else{
+		} else {
 			std::cout << "OK is CloseLDevice" << std::endl;
 		}
 
@@ -165,7 +163,7 @@ bool LcardAdcReader::configureAdc()
 		return false;
 	}
 
-	status = pI->SetParametersStream(&adcPar.t1, &tm, (void **)&buffer, (void **)&sync, L_STREAM_ADC);
+	status = pI->SetParametersStream(&adcPar.t1, &tm, (void **)&buffer, (void **)&sync);
 	if(status != L_SUCCESS) {
 		closeADC("Fail SetParametersStream");
 		return false;

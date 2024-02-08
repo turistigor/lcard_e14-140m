@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "py-test",
+            "name": "check-py",
             "type": "debugpy",
             "request": "launch",
             "program": "check_py.py",
@@ -18,7 +18,7 @@
             "justMyCode": false
         },
         {
-            "name": "cpp-test",
+            "name": "check-cpp",
             "type": "cppvsdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/src/lcardCmd_x64.exe",
