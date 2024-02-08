@@ -47,7 +47,7 @@ bool LcardAdcReader::initDriverAdc()
 	return true;
 }
 
-std::array<float, 3> LcardAdcReader::getReadings()
+std::array<SHORT, 3> LcardAdcReader::getReadings()
 {
 	// Из буффера заберем только первые 3 значения
 	std::array<SHORT, 3> pressure;
@@ -55,7 +55,7 @@ std::array<float, 3> LcardAdcReader::getReadings()
 	pressure[1] = *((SHORT*)buffer+1);
 	pressure[2] = *((SHORT*)buffer+2);
 
-	return {adcToBar(pressure[0]), adcToBar(pressure[1]), adcToBar(pressure[2])};
+	return {pressure[0], pressure[1], pressure[2]};
 }
 
 void LcardAdcReader::closeADC(std::string msg)
@@ -90,10 +90,6 @@ void LcardAdcReader::closeADC(std::string msg)
 	sync = nullptr;
 }
 
-float LcardAdcReader::adcToBar(SHORT AdcData) const
-{
-	return ((10.0f / 8191.0f) * static_cast<float>(AdcData)) - 0.5f;
-}
 
 #define CAST_SETTING(target_type, setting_name) \
 	static_cast<target_type>(this->settings.setting_name);

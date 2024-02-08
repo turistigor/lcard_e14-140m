@@ -27,12 +27,9 @@ public:
 	bool configureAdc();
 
 	// Чтение данных c датчиков
-	std::array<float, 3> getReadings();
+	std::array<SHORT, 3> getReadings();
 
 private:
-	// Перевод значений полученных от ADC в давление
-	float adcToBar(SHORT AdcData) const;
-
 	// Инициализация параметров чтения
 	void initParamADC();
 

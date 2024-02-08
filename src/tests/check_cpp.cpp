@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
 	adc.configureAdc();
 
 	while(true) {
-		std::array<float, 3> v = adc.getReadings();
+		std::array<SHORT, 3> v = adc.getReadings();
 		std::cout << v[0] << ", " << 
 					 v[1] << ", " << 
 					 v[2] << std::endl;
