@@ -16,5 +16,7 @@ PYBIND11_MODULE(lcard, m) {
         .def("getReadings", &LcardAdcReader::getReadings);
 
     py::class_<LcardAdcSettings>(m, "LcardAdcE14Settings")
-        .def(py::init<bool, double>());
+        .def(py::init<bool, double>())
+        .def_readwrite("auto_init", &LcardAdcSettings::auto_init)
+        .def_readwrite("drate", &LcardAdcSettings::drate);
 }
