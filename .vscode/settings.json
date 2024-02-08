@@ -1,7 +1,7 @@
 {
     "C_Cpp.default.includePath": [
-        "./wlcomp_x64/include",
-        "./wlcomp_x64",
+        "./src/wlcomp_x64/include",
+        "./src/api_cpp",
         "./subprojects/pybind11-2.10.3/include/",
         "./subprojects/pybind11-2.10.3/include/pybind11",
         "./subprojects/pybind11-2.10.3/include/pybind11/*",

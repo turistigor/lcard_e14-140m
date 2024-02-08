@@ -4,4 +4,4 @@ project('stw-probe-lcard',
         version: '0.1.0')
 
 cpu_family = build_machine.cpu_family()
-subdir('wlcomp_x64')
+subdir('src')

@@ -8,11 +8,11 @@
             "name": "py-test",
             "type": "debugpy",
             "request": "launch",
-            "program": "__main__.py",
+            "program": "check_py.py",
             "env": {
-                "PYTHONPATH": "${workspaceFolder}/build/wlcomp_x64",
+                "PYTHONPATH": "${workspaceFolder}/build/src",
             },
-            "cwd": "${workspaceFolder}/wlcomp_x64/py_check",
+            "cwd": "${workspaceFolder}/src/tests",
             "preLaunchTask": "compile",
             "console": "integratedTerminal",
             "justMyCode": false
@@ -21,7 +21,7 @@
             "name": "cpp-test",
             "type": "cppvsdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/wlcomp_x64/lcardCmd_x64.exe",
+            "program": "${workspaceFolder}/build/src/lcardCmd_x64.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "./",
