@@ -1,10 +1,11 @@
 #include <LcardAdcReader.h>
 #include <iostream>
 
-LcardAdcReader::LcardAdcReader()
-{
-
-}
+LcardAdcReader::LcardAdcReader(
+	const LcardAdcSettings & settings
+):
+	settings(settings)
+{ }
 
 LcardAdcReader ::~LcardAdcReader()
 {
@@ -18,27 +19,27 @@ bool LcardAdcReader::initDriverAdc()
 
 	// Call CreateInstance	
 	LUnknown* pIUnknown = CreateInstance(slot);
-	if(!pIUnknown) { 
+	if(!pIUnknown) {
 		closeADC("FAILED  -> CreateInstance");
 		return false; 
 	}
 
 	// Get IDaqLDevice interface
-	HRESULT hr = pIUnknown->QueryInterface(IID_ILDEV,(void**)&pI); 
-	if(!SUCCEEDED(hr)) { 
+	HRESULT hr = pIUnknown->QueryInterface(IID_ILDEV, (void**)&pI);
+	if(!SUCCEEDED(hr)) {
 		closeADC("Get IDaqLDevice failed");
-		return false; 
-	} 
-	pIUnknown->Release(); 
+		return false;
+	}
+	pIUnknown->Release();
 
 	// открываем устройство
 	HANDLE hVxd = pI->OpenLDevice(); 
 	if(hVxd == INVALID_HANDLE_VALUE) { 
 		closeADC("Fail OpenLDevice");
 		return false;
-	}else{
+	} else {
 		std::cout << "OK is OpenLDevice" << std::endl;
-	} 
+	}
 	return true;
 }
 
@@ -92,7 +93,7 @@ float LcardAdcReader::adcToBar(SHORT AdcData) const
 
 void LcardAdcReader::initParamADC()
 {
-	// настроим параметрыы сбора
+	// настроим параметры сбора
 	adcPar.t1.s_Type = L_ADC_PARAM;
 	adcPar.t1.AutoInit = 1;
 	adcPar.t1.dRate = 2.9851;
@@ -115,69 +116,67 @@ void LcardAdcReader::initParamADC()
 	adcPar.t1.AdcEna = 1;
 }
 
-
-
 bool LcardAdcReader::configureAdc()
 {
-	if (!error){
+	if (error)
+		return true;
 
-		status = pI->GetSlotParam(&sl);
-		if(status != L_SUCCESS){
-			closeADC("Fail GetSlotParam");
-			return false;
-		}
-		
-		status = pI->ReadPlataDescr(&pd); // считываем данные о конфигурации платы/модуля. 
-		// ОБЯЗАТЕЛЬНО ДЕЛАТЬ! (иначе расчеты параметров сбора данных невозможны тк нужна информация о названии модуля и частоте кварца )
-		if(status != L_SUCCESS) { 
-			closeADC("Fail ReadPlataDescr");
-			return false;
-		}
-	
-		std::cout << ".......... SerNum       " << pd.t5.SerNum << std::endl;
-		std::cout << ".......... BrdName      " << pd.t5.BrdName << std::endl;
-		std::cout << ".......... Rev          " << pd.t5.Rev << std::endl;
-		std::cout << ".......... DspType      " << pd.t5.DspType << std::endl;
-		std::cout << ".......... IsDacPresent " << pd.t5.IsDacPresent << std::endl;
-		std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;	
-
-		DWORD tm = sizeBuffer;
-		status = pI->RequestBufferStream(&tm,L_STREAM_ADC);
-		if(status != L_SUCCESS){ 
-			closeADC("Fail RequestBufferStream");
-			return false;
-		}	
-
-		initParamADC();
-
-		status = pI->FillDAQparameters(&adcPar.t1);
-		if(status != L_SUCCESS) { 
-			closeADC("Fail FillDAQparameters");
-			return false;
-		}
-
-		status = pI->SetParametersStream(&adcPar.t1, &tm, (void **)&buffer, (void **)&sync,L_STREAM_ADC);
-		if(status != L_SUCCESS) { 
-			closeADC("Fail SetParametersStream");
-			return false;
-		}
-
-		// Инициализируем внутренние переменные драйвера
-		status = pI->InitStartLDevice(); 
-		if(status != L_SUCCESS) {
-			closeADC("Fail InitStartLDevice");
-			return false;
-		}
-
-		// Запускаем сбор в драйвере
-		status=pI->StartLDevice(); 
-		if(status != L_SUCCESS) { 
-			closeADC("Fail StartLDevice");
-			return false;
-		} else{
-			std::cout << "StartLDevice" << std::endl;
-		}
-
+	status = pI->GetSlotParam(&sl);
+	if(status != L_SUCCESS) {
+		closeADC("Fail GetSlotParam");
+		return false;
 	}
+
+	status = pI->ReadPlataDescr(&pd); // считываем данные о конфигурации платы/модуля. 
+	// ОБЯЗАТЕЛЬНО ДЕЛАТЬ! (иначе расчеты параметров сбора данных невозможны тк нужна информация о названии модуля и частоте кварца )
+	if(status != L_SUCCESS) { 
+		closeADC("Fail ReadPlataDescr");
+		return false;
+	}
+
+	std::cout << ".......... SerNum       " << pd.t5.SerNum << std::endl;
+	std::cout << ".......... BrdName      " << pd.t5.BrdName << std::endl;
+	std::cout << ".......... Rev          " << pd.t5.Rev << std::endl;
+	std::cout << ".......... DspType      " << pd.t5.DspType << std::endl;
+	std::cout << ".......... IsDacPresent " << pd.t5.IsDacPresent << std::endl;
+	std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;	
+
+	DWORD tm = sizeBuffer;
+	status = pI->RequestBufferStream(&tm,L_STREAM_ADC);
+	if(status != L_SUCCESS) { 
+		closeADC("Fail RequestBufferStream");
+		return false;
+	}
+
+	initParamADC();
+
+	status = pI->FillDAQparameters(&adcPar.t1);
+	if(status != L_SUCCESS) { 
+		closeADC("Fail FillDAQparameters");
+		return false;
+	}
+
+	status = pI->SetParametersStream(&adcPar.t1, &tm, (void **)&buffer, (void **)&sync, L_STREAM_ADC);
+	if(status != L_SUCCESS) {
+		closeADC("Fail SetParametersStream");
+		return false;
+	}
+
+	// Инициализируем внутренние переменные драйвера
+	status = pI->InitStartLDevice();
+	if(status != L_SUCCESS) {
+		closeADC("Fail InitStartLDevice");
+		return false;
+	}
+
+	// Запускаем сбор в драйвере
+	status=pI->StartLDevice();
+	if(status != L_SUCCESS) {
+		closeADC("Fail StartLDevice");
+		return false;
+	} else {
+		std::cout << "StartLDevice" << std::endl;
+	}
+
 	return true;
 }

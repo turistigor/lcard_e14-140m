@@ -5,6 +5,8 @@ src = [
     'main.cpp',
     'LcardAdcReader.h',
     'LcardAdcReader.cpp',
+    'LcardAdcSettings.h',
+    'LcardAdcSettings.cpp',
     'include/ioctl.h',
     'include/e140cmd.h',
     'include/ifc_ldev.h',

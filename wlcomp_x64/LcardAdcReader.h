@@ -10,10 +10,14 @@
 #include <e140cmd.h>
 #include <create.h>
 
+#include "LcardAdcSettings.h"
+
+
 class LcardAdcReader
 {
 public:
-	LcardAdcReader();
+	LcardAdcReader() = delete;
+	LcardAdcReader(const LcardAdcSettings&);
 	~LcardAdcReader();
 
 	// Инициализация устройства 
@@ -22,7 +26,7 @@ public:
 	bool configureAdc();
 	// Чтение данных c датчиков
 	std::array<float, 3> getReadings();
-	
+
 private:
 	// Перевод значений полученных от ADC в давление
 	float adcToBar(SHORT AdcData) const;
@@ -49,5 +53,6 @@ private:
 	// Параметры сбора данных платы
 	ADC_PAR adcPar;
 	bool error = false;
-};
 
+	LcardAdcSettings settings;
+};
