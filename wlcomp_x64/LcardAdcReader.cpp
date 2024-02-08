@@ -95,11 +95,10 @@ void LcardAdcReader::initParamADC()
 {
 	// настроим параметры сбора
 	adcPar.t1.s_Type = L_ADC_PARAM;
-	adcPar.t1.AutoInit = 1;
-	adcPar.t1.dRate = 2.9851;
+	adcPar.t1.AutoInit = this->settings.auto_init ? 1 : 0;
+	adcPar.t1.dRate = this->settings.drate;
 	adcPar.t1.dKadr = 0.01;
 	adcPar.t1.dScale = 0;
-	adcPar.t1.SynchroType = 3; //3
 	adcPar.t1.SynchroType = 0;//0
 	adcPar.t1.SynchroSensitivity = 0;
 	adcPar.t1.SynchroMode = 0;
