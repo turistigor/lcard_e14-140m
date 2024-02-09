@@ -2,7 +2,7 @@
 
 #include <iomanip>
 #include <objbase.h>
-#include <array>
+#include <vector>
 #include <memory>
 
 #include <ioctl.h>
@@ -16,18 +16,21 @@
 class LcardAdcReader
 {
 public:
+	using MeasureType = short;
+	using OutDataType = std::vector<MeasureType>;
+
 	LcardAdcReader() = delete;
 	LcardAdcReader(const LcardAdcSettings&);
 	~LcardAdcReader();
 
-	// Инициализация устройства 
+	// Инициализация устройства
 	bool initDriverAdc();
 
 	// Установка параметров АЦП и настройка буфера чтения
 	bool configureAdc();
 
 	// Чтение данных c датчиков
-	std::array<SHORT, 3> getReadings();
+	OutDataType getReadings();
 
 private:
 	// Инициализация параметров чтения

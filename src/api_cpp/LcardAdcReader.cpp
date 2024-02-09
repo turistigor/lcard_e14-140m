@@ -46,15 +46,13 @@ bool LcardAdcReader::initDriverAdc()
 	return true;
 }
 
-std::array<SHORT, 3> LcardAdcReader::getReadings()
+LcardAdcReader::OutDataType LcardAdcReader::getReadings()
 {
-	// Из буффера заберем только первые 3 значения
-	std::array<SHORT, 3> pressure;
-	pressure[0] = *(SHORT*)buffer;
-	pressure[1] = *((SHORT*)buffer+1);
-	pressure[2] = *((SHORT*)buffer+2);
-
-	return {pressure[0], pressure[1], pressure[2]};
+	std::cout << *((ULONG*)sync) << std::endl;
+	OutDataType measures;
+	for (uint8_t i = 0; i < this->settings.frameChannelsCount + 3; ++i)
+		measures.push_back(*(SHORT*)buffer + i);
+	return measures;
 }
 
 void LcardAdcReader::closeADC(std::string msg)
@@ -115,9 +113,9 @@ void LcardAdcReader::initParamADC()
 	const auto& channels = this->settings.channels;
 	std::copy(channels.begin(), channels.end(), adcPar.t1.Chn);  // 0x20, 0x21, 0x22
 
-	adcPar.t1.FIFO = this->bufferSize;  // 32 * Количество каналов
-	adcPar.t1.IrqStep = this->bufferSize;
-	adcPar.t1.Pages = this->bufferSize;
+	adcPar.t1.IrqStep = this->bufferSize;  // размер большого кольцевого буфера в ОЗУ, кратен количеству каналов
+	adcPar.t1.FIFO = this->bufferSize;  // размер апппаратного буфера, должен быть равен IrqStep большого кольцевого буфера 
+	adcPar.t1.Pages = 1;  // число IrqStep в большом кольцевом буфере
 
 	adcPar.t1.IrqEna = CAST_SETTING_UINT64(irqEnabled);  // 1
 	adcPar.t1.AdcEna = CAST_SETTING_UINT64(adcEnabled);  // 1
@@ -146,11 +144,11 @@ bool LcardAdcReader::configureAdc()
 	std::cout << ".......... Rev          " << pd.t5.Rev << std::endl;
 	std::cout << ".......... DspType      " << pd.t5.DspType << std::endl;
 	std::cout << ".......... IsDacPresent " << pd.t5.IsDacPresent << std::endl;
-	std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;	
+	std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;
 
 	DWORD tm = this->bufferSize;
 	status = pI->RequestBufferStream(&tm, L_STREAM_ADC);
-	if(status != L_SUCCESS) { 
+	if(status != L_SUCCESS) {
 		closeADC("Fail RequestBufferStream");
 		return false;
 	}
