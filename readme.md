@@ -62,3 +62,10 @@ meson setup -Dbuildtype=release build-release
 meson compile -C build-release
 meson install -C build-release 
 ```
+
+## Lcard
+- [Структурированная информация о софте, доки и примеры](https://www.lcard.ru/support/developer)
+- [github](https://gitlab.com/l-card)
+- [python github](https://github.com/GlendenCrunch/lcard-python)
+- [Слабо структурированное файловое хранилище](https://www.lcard.ru/download/)
+- [Вопросы по программному обеспечению изделий л кард](https://www.lcard.ru/support/download)
