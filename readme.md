@@ -60,4 +60,6 @@ The project is assembled using build system Meson:
 meson setup -Dbuildtype=release build-release
 meson compile -C build-release
 meson install -C build-release 
+cd build-release/deploy
+poetry build
 ```
