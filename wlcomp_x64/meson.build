@@ -41,5 +41,5 @@ py.extension_module('lcard',
     install_dir : build_dir + '/deploy/stw_probe_lcard',
     sources: [src, src_pybind],
     include_directories: inc,
-    dependencies : [deps, pybind11_dep]
+    dependencies : [deps, pybind11_dep, dependency('python3')]
 )
