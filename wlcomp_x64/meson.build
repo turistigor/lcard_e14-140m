@@ -38,6 +38,7 @@ py = pymod.find_installation('python3')
 
 py.extension_module('lcard',
     install: true,
+    install_dir : build_dir + '/deploy/stw_probe_lcard',
     sources: [src, src_pybind],
     include_directories: inc,
     subdir: current_dir,
