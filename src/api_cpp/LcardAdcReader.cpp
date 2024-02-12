@@ -48,7 +48,6 @@ bool LcardAdcReader::initDriverAdc()
 
 LcardAdcReader::OutDataType LcardAdcReader::getReadings()
 {
-	std::cout << *((ULONG*)sync) << std::endl;
 	OutDataType measures;
 	for (uint8_t i = 0; i < this->settings.frameChannelsCount + 3; ++i)
 		measures.push_back(*(SHORT*)buffer + i);
@@ -61,7 +60,7 @@ void LcardAdcReader::closeADC(std::string msg)
 	std::cout << msg << std::endl;
 
 	// подчищаем интерфейс модуля
-	if (pI) {
+	if(pI) {
 		// Остановили сбор
 		status = pI->StopLDevice(); 
 		if(status != L_SUCCESS) { 
