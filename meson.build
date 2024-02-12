@@ -9,6 +9,7 @@ install_data('deploy/__init__.py', install_dir : build_dir + '/deploy/stw_probe_
 install_data('deploy/build.py', install_dir : build_dir + '/deploy')
 install_data('deploy/readme.md', install_dir :  build_dir + '/deploy')
 install_data('deploy/.gitignore', install_dir : build_dir)
+install_data('deploy/pyproject.toml', install_dir :  build_dir + '/deploy')
 
 cpu_family = build_machine.cpu_family()
 lib_type = get_option('lib_type')
