@@ -14,7 +14,7 @@ PYBIND11_MODULE(lcard, m) {
 
         .def("initDriverAdc", &LcardAdcReader::initDriverAdc)
         .def("configureAdc", &LcardAdcReader::configureAdc)
-        .def("getReadings", &LcardAdcReader::getReadings);
+        .def("readAllChannelsLast", &LcardAdcReader::readAllChannelsLast);
 
     py::class_<LcardAdcSettings>(m, "LcardAdcE14Settings")
         .def(py::init<DataAquisitionType, double, double, double, SyncType, SyncSensitivity, SyncMode, uint64_t, uint64_t, uint64_t, ChannelsArray, bool, bool>())
@@ -30,7 +30,7 @@ PYBIND11_MODULE(lcard, m) {
         .def_readwrite("sync_channel", &LcardAdcSettings::syncChannel)
         .def_readwrite("sync_thrashold", &LcardAdcSettings::syncThrashold)
 
-        .def_readwrite("frameChannelsCount", &LcardAdcSettings::frameChannelsCount)
+        .def_readwrite("channelsCount", &LcardAdcSettings::channelsCount)
         .def_readwrite("channels", &LcardAdcSettings::channels)
 
         .def_readwrite("irq_enabled", &LcardAdcSettings::irqEnabled)

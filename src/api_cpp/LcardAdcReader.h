@@ -30,7 +30,7 @@ public:
 	bool configureAdc();
 
 	// Чтение данных c датчиков
-	OutDataType getReadings();
+	OutDataType readAllChannelsLast();
 
 private:
 	// Инициализация параметров чтения
@@ -66,4 +66,6 @@ private:
 	ADC_PAR adcPar;
 
 	bool error = false;
+
+	static constexpr uint8_t ADC_SAMPLES_COUNT {32};
 };

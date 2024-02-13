@@ -13,7 +13,7 @@ LcardAdcSettings::LcardAdcSettings(
     uint64_t syncChannel,
     uint64_t syncThrashold,
 
-    uint64_t frameChannelsCount,
+    uint64_t channelsCount,
     ChannelsArray channels,
 
     bool irqEnabled,
@@ -28,7 +28,7 @@ LcardAdcSettings::LcardAdcSettings(
     syncMode(syncMode),
     syncChannel(syncChannel),
     syncThrashold(syncThrashold),
-    frameChannelsCount(frameChannelsCount),
+    channelsCount(channelsCount),
     channels(channels),
     irqEnabled(irqEnabled),
     adcEnabled(adcEnabled)

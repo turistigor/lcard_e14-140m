@@ -6,9 +6,13 @@ if __name__ == '__main__':
 	channels[0] = 0x20
 	channels[1] = 0x21
 	channels[2] = 0x22
+	channels[3] = 0x23
+	channels[4] = 0x24
+	channels[5] = 0x25
+
 	settings = LcardAdcE14Settings(
 		DataAquisitionType.CYCLIC,
-		2.9851,
+		1,
 		0.01,
 		0,
 
@@ -18,7 +22,7 @@ if __name__ == '__main__':
         0,
         0,
 
-        3,
+        6,
         channels,
 
         True,
@@ -30,5 +34,5 @@ if __name__ == '__main__':
 	dev.configureAdc()
 
 	while True:
-		data = dev.getReadings()
+		data = dev.readAllChannelsLast()
 		print(data)

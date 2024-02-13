@@ -7,7 +7,7 @@ int main(int argc, char *argv[])
 {
 	LcardAdcSettings settings(
 		DataAquisitionType::CYCLIC,
-		2.9851,
+		1,
 		0.01,
 		0,
 
@@ -17,8 +17,8 @@ int main(int argc, char *argv[])
         0,
         0,
 
-        3,
-        {0x20, 0x21, 0x22},
+        6,
+        {0x20, 0x21, 0x22, 0x23, 0x24, 0x25},
 
         true,
         true
@@ -29,10 +29,10 @@ int main(int argc, char *argv[])
 	adc.configureAdc();
 
 	while(true) {
-		LcardAdcReader::OutDataType v {adc.getReadings()};
-		std::cout << v[0] << ", " << 
-					 v[1] << ", " << 
-					 v[2] << std::endl;
+		LcardAdcReader::OutDataType measures {adc.readAllChannelsLast()};
+		for (const auto& value: measures)
+			std::cout << value << ", ";
+		std::cout << std::endl;
 	}
 
  	system("pause");

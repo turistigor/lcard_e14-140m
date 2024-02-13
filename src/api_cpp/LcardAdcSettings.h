@@ -42,7 +42,7 @@ struct LcardAdcSettings {
         uint64_t syncChannel,
         uint64_t syncThrashold,
 
-        uint64_t frameChannelsCount,
+        uint64_t channelsCount,
         ChannelsArray channels,
 
         bool irqEnabled,
@@ -61,7 +61,7 @@ struct LcardAdcSettings {
     uint64_t syncChannel;              // AdChannel
     uint64_t syncThrashold;            // AdPorog
 
-    uint64_t frameChannelsCount;      // NCh
+    uint16_t channelsCount;      // NCh
     std::array<uint64_t, 128> channels; // Chn
 
     bool irqEnabled;                   // IrqEna

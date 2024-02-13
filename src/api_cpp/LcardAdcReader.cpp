@@ -7,7 +7,7 @@
 LcardAdcReader::LcardAdcReader(const LcardAdcSettings& settings):
 	settings(settings),
 	buffer(nullptr),
-	bufferSize(32 * this->settings.frameChannelsCount)
+	bufferSize(ADC_SAMPLES_COUNT * this->settings.channelsCount)
 { }
 
 LcardAdcReader ::~LcardAdcReader()
@@ -20,14 +20,12 @@ bool LcardAdcReader::initDriverAdc()
 	// Load library
 	HINSTANCE hComponent = CallCreateInstance(strdup("lcomp64.dll"));
 
-	// Call CreateInstance	
 	LUnknown* pIUnknown = CreateInstance(slot);
 	if(!pIUnknown) {
 		closeADC("FAILED  -> CreateInstance");
-		return false; 
+		return false;
 	}
 
-	// Get IDaqLDevice interface
 	HRESULT hr = pIUnknown->QueryInterface(IID_ILDEV, (void**)&pI);
 	if(!SUCCEEDED(hr)) {
 		closeADC("Get IDaqLDevice failed");
@@ -46,11 +44,18 @@ bool LcardAdcReader::initDriverAdc()
 	return true;
 }
 
-LcardAdcReader::OutDataType LcardAdcReader::getReadings()
+LcardAdcReader::OutDataType LcardAdcReader::readAllChannelsLast()
 {
-	OutDataType measures;
-	for (uint8_t i = 0; i < this->settings.frameChannelsCount + 3; ++i)
-		measures.push_back(*(SHORT*)buffer + i);
+	OutDataType measures (this->settings.channelsCount, 0); 
+	auto offset {*this->sync};
+	if (!offset) return {};
+
+	uint64_t offset {offset/sizeof(SHORT)};
+	for (uint64_t ch_num {this->settings.channelsCount}; ch_num > 0 ; --ch_num) {
+		--offset;
+		measures.at(ch_num - 1) = *((SHORT*)buffer + offset);
+	}
+
 	return measures;
 }
 
@@ -62,8 +67,8 @@ void LcardAdcReader::closeADC(std::string msg)
 	// подчищаем интерфейс модуля
 	if(pI) {
 		// Остановили сбор
-		status = pI->StopLDevice(); 
-		if(status != L_SUCCESS) { 
+		status = pI->StopLDevice();
+		if(status != L_SUCCESS) {
 			std::cout << "Fail StopLDevice" << std::endl;
 		} else {
 			std::cout << "OK is StopLDevice" << std::endl;
@@ -94,7 +99,10 @@ void LcardAdcReader::closeADC(std::string msg)
 
 void LcardAdcReader::initParamADC()
 {
-	// настроим параметры сбора
+	// Аппаратный буфер (АБ) - буфер с данными в устройстве.
+	// Большой кольцевой буфер (БКБ) - буфер с данными в ОЗУ ПК.
+	// Шаг прерывания - размер данных, которые пачкой скидываются из АБ в БКБ, после чего возникает прерывание.
+
 	adcPar.t1.s_Type = L_ADC_PARAM;
 	adcPar.t1.AutoInit = CAST_SETTING_UINT64(samleType);  // 1
 
@@ -108,13 +116,13 @@ void LcardAdcReader::initParamADC()
 	adcPar.t1.AdChannel = this->settings.syncChannel;  // 0
 	adcPar.t1.AdPorog = this->settings.syncThrashold;  // 0
 
-	adcPar.t1.NCh = this->settings.frameChannelsCount;  // 3
+	adcPar.t1.NCh = this->settings.channelsCount;  // 3
 	const auto& channels = this->settings.channels;
 	std::copy(channels.begin(), channels.end(), adcPar.t1.Chn);  // 0x20, 0x21, 0x22
 
-	adcPar.t1.IrqStep = this->bufferSize;  // размер большого кольцевого буфера в ОЗУ, кратен количеству каналов
-	adcPar.t1.FIFO = this->bufferSize;  // размер апппаратного буфера, должен быть равен IrqStep большого кольцевого буфера 
-	adcPar.t1.Pages = 1;  // число IrqStep в большом кольцевом буфере
+	adcPar.t1.IrqStep = this->bufferSize; // размер шага прерывания БКБ, кратен количеству каналов
+	adcPar.t1.FIFO = this->bufferSize;    // размер АБ, должен быть равен IrqStep большого кольцевого буфера 
+	adcPar.t1.Pages = 2;  				  // число IrqStep в большом кольцевом буфере
 
 	adcPar.t1.IrqEna = CAST_SETTING_UINT64(irqEnabled);  // 1
 	adcPar.t1.AdcEna = CAST_SETTING_UINT64(adcEnabled);  // 1

@@ -34,7 +34,7 @@ lcardCmd_x64 = executable('lcardCmd_x64',
 pybind11 = subproject('pybind11')
 pybind11_dep = pybind11.get_variable('pybind11_dep')
 
-src_pybind = 'apy_py/Pybind.cpp'
+src_pybind = 'api_py/Pybind.cpp'
 
 # Добавим python
 pymod = import('python')
