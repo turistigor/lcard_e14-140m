@@ -64,8 +64,52 @@ meson install -C build-release
 ```
 
 ## Lcard
-- [Структурированная информация о софте, доки и примеры](https://www.lcard.ru/support/developer)
-- [github](https://gitlab.com/l-card)
-- [python github](https://github.com/GlendenCrunch/lcard-python)
-- [Слабо структурированное файловое хранилище](https://www.lcard.ru/download/)
-- [Вопросы по программному обеспечению изделий л кард](https://www.lcard.ru/support/download)
+
+### Secret knowledge
+The ADC device has a buffer (`HWB`). The program has its own buffer (big ring buffer, `BRB`). The ADC can be configured to use 16 or 32 physical channels. A user can configure the application to read some of them through the logical channels. Example: physical channels 5 and 6 can be read from logical channels 0 and 1.  
+
+`BRB structure`:
+```mermaid
+block-beta
+columns 8
+    IrqStep_1
+    IrqStep_2
+    block: IrqStep_3
+        HWB_1
+        HWB_2
+        HWB_s["..."]
+    end
+    block: IrqStep_4
+        ch_1_1["ch_0"]
+        ch_1_2["ch_1"]
+        ch_1_s["..."]
+        ch_2_1["ch_0"]
+        ch_2_2["ch_1"]
+        ch_3_s["..."]
+    end
+    IrqSteps["..."]
+```
+`ch_x` - measure from the ADC logical channel, x - logical number.
+
+`IrqStep` - a copy of the HWB buffer in the PC RAM. Its size `MUST` be: 
+- equal with HWB size, otherwise Windows falls with smth like BSOD;
+- is a multiple of logical channels count;
+- is a multiple of 32;
+
+Example:
+- ADC was configured to use 32 physical channels;
+- the user configured its application to use 3 logical channels;
+- then IrqStep can be: 3 x 32, (3 x 32) x 2 , etc.
+
+There are several parameters which manage mentioned buffers. They are declared in the [`ADC_PAR` structure](./src/wlcomp_x64/include/ioctl.h):
+- `FIFO` - the size of the HWB;
+- `IrqStep` - same as described above;
+- `Pages` - count of IreqSteps in ths BRB, `MUST` be greater than 1, otherwise BSB reading failed.
+
+
+### References:
+- Well-structured softwae information, [доки и примеры](https://www.lcard.ru/support/developer)
+- Source codes [github ](https://gitlab.com/l-card)
+- Python examples [github](https://github.com/GlendenCrunch/lcard-python)
+- Weak-structured [files: manuals, libs, drivers, etc.](https://www.lcard.ru/download/)
+- [FAQ](https://www.lcard.ru/support/download)
