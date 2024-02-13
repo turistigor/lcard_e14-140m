@@ -47,10 +47,9 @@ bool LcardAdcReader::initDriverAdc()
 LcardAdcReader::OutDataType LcardAdcReader::readAllChannelsLast()
 {
 	OutDataType measures (this->settings.channelsCount, 0); 
-	auto offset {*this->sync};
+	uint64_t offset {*this->sync/sizeof(SHORT)};
 	if (!offset) return {};
 
-	uint64_t offset {offset/sizeof(SHORT)};
 	for (uint64_t ch_num {this->settings.channelsCount}; ch_num > 0 ; --ch_num) {
 		--offset;
 		measures.at(ch_num - 1) = *((SHORT*)buffer + offset);
