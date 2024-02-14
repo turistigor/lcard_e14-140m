@@ -25,9 +25,6 @@ int main(int argc, char *argv[])
 	);
 	LcardAdcReader adc(settings);
 
-	adc.initDriverAdc();
-	adc.configureAdc();
-
 	while(true) {
 		LcardAdcReader::OutDataType measures {adc.readAllChannelsLast()};
 		for (const auto& value: measures)

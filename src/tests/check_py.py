@@ -30,8 +30,6 @@ if __name__ == '__main__':
 	)
 
 	dev = LcardAdcE14(settings)
-	dev.initDriverAdc()
-	dev.configureAdc()
 
 	while True:
 		data = dev.readAllChannelsLast()

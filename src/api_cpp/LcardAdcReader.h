@@ -28,16 +28,16 @@ public:
 	LcardAdcReader(const LcardAdcSettings&);
 	~LcardAdcReader();
 
+	// Чтение данных c датчиков
+	OutDataType readAllChannelsLast();
+
+private:
 	// Инициализация устройства
 	bool initDriverAdc();
 
 	// Установка параметров АЦП и настройка буфера чтения
 	bool configureAdc();
 
-	// Чтение данных c датчиков
-	OutDataType readAllChannelsLast();
-
-private:
 	// Инициализация параметров чтения
 	void initParamADC();
 
@@ -46,7 +46,7 @@ private:
 
 private:
 	// Указатель на интерфейс
-	std::unique_ptr<IDaqLDevice> pI;
+	std::unique_ptr<IDaqLDevice> ldev;
 
 	LcardAdcSettings settings;
 
@@ -54,7 +54,7 @@ private:
 	void* buffer;
 	uint64_t bufferSize;
 
-	// адрес переменной синхронизации
+	// адрес переменной синхронизации (указатель на последний записанный байт в большом кольцевом буфере)
 	ULONG* sync = nullptr;
 
 	// Номер слота, для которого создается объект

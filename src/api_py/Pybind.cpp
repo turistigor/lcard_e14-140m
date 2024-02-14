@@ -12,8 +12,6 @@ PYBIND11_MODULE(lcard, m) {
     py::class_<LcardAdcReader>(m, "LcardAdcE14")
         .def(py::init<const LcardAdcSettings&>())
 
-        .def("initDriverAdc", &LcardAdcReader::initDriverAdc)
-        .def("configureAdc", &LcardAdcReader::configureAdc)
         .def("readAllChannelsLast", &LcardAdcReader::readAllChannelsLast);
 
     py::class_<LcardAdcSettings>(m, "LcardAdcE14Settings")

@@ -16,7 +16,10 @@ LcardAdcReader::LcardAdcReader(const LcardAdcSettings& settings):
 	settings(settings),
 	buffer(nullptr),
 	bufferSize(ADC_SAMPLES_COUNT * this->settings.channelsCount)
-{ }
+{
+	this->initDriverAdc();
+	this->configureAdc();
+}
 
 LcardAdcReader ::~LcardAdcReader()
 {
@@ -24,7 +27,8 @@ LcardAdcReader ::~LcardAdcReader()
 }
 
 #ifdef _WIN64
-LUnknown* CallCreateInstance(ULONG slot) {
+LUnknown* CallCreateInstance(ULONG slot)
+{
    	HINSTANCE hComponent = ::LoadLibrary(strdup("lcomp64.dll"));
    	if(!hComponent)
 		return 0;
@@ -36,7 +40,8 @@ LUnknown* CallCreateInstance(ULONG slot) {
 	return CreateInstance(slot);
 }
 #elif __linux__
-LUnknown* CallCreateInstance(ULONG slot) {
+LUnknown* CallCreateInstance(ULONG slot)
+{
 	void* handle = dlopen("./liblcomp.so", RTLD_LAZY);
 	if(!handle)
       std::cout << "Can't open liblcomp.so!!! " << dlerror() << std::endl;
@@ -62,7 +67,7 @@ bool LcardAdcReader::initDriverAdc()
 		return false;
 	}
 
-	HRESULT hr = pIUnknown->QueryInterface(IID_ILDEV, (void**)&pI);
+	HRESULT hr = pIUnknown->QueryInterface(IID_ILDEV, (void**)&ldev);
 	if(hr) {
 		closeADC("Get IDaqLDevice failed");
 		return false;
@@ -70,7 +75,7 @@ bool LcardAdcReader::initDriverAdc()
 	pIUnknown->Release();
 
 	// открываем устройство
-	HANDLE hVxd = pI->OpenLDevice(); 
+	HANDLE hVxd = ldev->OpenLDevice(); 
 	if(hVxd == INVALID_HANDLE_VALUE) { 
 		closeADC("Fail OpenLDevice");
 		return false;
@@ -100,23 +105,23 @@ void LcardAdcReader::closeADC(std::string msg)
 	std::cout << msg << std::endl;
 
 	// подчищаем интерфейс модуля
-	if(pI) {
+	if(ldev) {
 		// Остановили сбор
-		status = pI->StopLDevice();
+		status = ldev->StopLDevice();
 		if(status != L_SUCCESS) {
 			std::cout << "Fail StopLDevice" << std::endl;
 		} else {
 			std::cout << "OK is StopLDevice" << std::endl;
 		}
 
-		status = pI->CloseLDevice();
+		status = ldev->CloseLDevice();
 		if(status != L_SUCCESS) {
 			std::cout << "Fail CloseLDevice" << std::endl;
 		} else {
 			std::cout << "OK is CloseLDevice" << std::endl;
 		}
 
-		status = pI->Release();
+		status = ldev->Release();
 		std::cout << "Release IDaqLDevice" << std::endl;
 		std::cout << ".......... Ref: " << status << std::endl;
 	}
@@ -168,13 +173,13 @@ bool LcardAdcReader::configureAdc()
 	if (error)
 		return true;
 
-	status = pI->GetSlotParam(&sl);
+	status = ldev->GetSlotParam(&sl);
 	if(status != L_SUCCESS) {
 		closeADC("Fail GetSlotParam");
 		return false;
 	}
 
-	status = pI->ReadPlataDescr(&pd); // считываем данные о конфигурации платы/модуля. 
+	status = ldev->ReadPlataDescr(&pd); // считываем данные о конфигурации платы/модуля. 
 	// ОБЯЗАТЕЛЬНО ДЕЛАТЬ! (иначе расчеты параметров сбора данных невозможны тк нужна информация о названии модуля и частоте кварца )
 	if(status != L_SUCCESS) { 
 		closeADC("Fail ReadPlataDescr");
@@ -189,7 +194,7 @@ bool LcardAdcReader::configureAdc()
 	std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;
 
 	ULONG tm = this->bufferSize;
-	status = pI->RequestBufferStream(&tm, L_STREAM_ADC);
+	status = ldev->RequestBufferStream(&tm, L_STREAM_ADC);
 	if(status != L_SUCCESS) {
 		closeADC("Fail RequestBufferStream");
 		return false;
@@ -197,27 +202,27 @@ bool LcardAdcReader::configureAdc()
 
 	initParamADC();
 
-	status = pI->FillDAQparameters(&adcPar.t1);
+	status = ldev->FillDAQparameters(&adcPar.t1);
 	if(status != L_SUCCESS) { 
 		closeADC("Fail FillDAQparameters");
 		return false;
 	}
 
-	status = pI->SetParametersStream(&adcPar.t1, &tm, (void **)&buffer, (void **)&sync);
+	status = ldev->SetParametersStream(&adcPar.t1, &tm, (void **)&buffer, (void **)&sync);
 	if(status != L_SUCCESS) {
 		closeADC("Fail SetParametersStream");
 		return false;
 	}
 
 	// Инициализируем внутренние переменные драйвера
-	status = pI->InitStartLDevice();
+	status = ldev->InitStartLDevice();
 	if(status != L_SUCCESS) {
 		closeADC("Fail InitStartLDevice");
 		return false;
 	}
 
 	// Запускаем сбор в драйвере
-	status=pI->StartLDevice();
+	status=ldev->StartLDevice();
 	if(status != L_SUCCESS) {
 		closeADC("Fail StartLDevice");
 		return false;
