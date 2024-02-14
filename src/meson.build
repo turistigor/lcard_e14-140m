@@ -1,51 +1,55 @@
-inc = include_directories('api_cpp', 'wlcomp_x64/include')
-
-# Установим файлы для сборки
-src = [
+# Тестовое приложение, выводит данные в консоль
+src_test_bin = [
     'tests/check_cpp.cpp',
 
-    'api_cpp/LcardAdcReader.h',
     'api_cpp/LcardAdcReader.cpp',
-    'api_cpp/LcardAdcSettings.h',
     'api_cpp/LcardAdcSettings.cpp',
-
-    'wlcomp_x64/include/ioctl.h',
-    'wlcomp_x64/include/e140cmd.h',
-    'wlcomp_x64/include/ifc_ldev.h',
-    'wlcomp_x64/include/create.cpp',
-    'wlcomp_x64/include/create.h',
-    'wlcomp_x64/include/lguids.cpp',
 ]
 
-current_dir = meson.current_source_dir()
+# Добавим библиотеку lcomp
+if build_machine.system() == 'windows'
+    lcomp_dir = 'wlcomp_x64'
+    lcomp_lib_name = 'wlcomp64'
+elif build_machine.system() == 'linux'
+    lcomp_dir = 'linux_lcomp_x64'
+    lcomp_lib_name = 'lcomp'
+endif
+inc_dirs = include_directories('api_cpp', lcomp_dir + '/include')
 
-# Добавим wlcomp64.lib
 cpp = meson.get_compiler('cpp')
-deps = cpp.find_library('wlcomp64', dirs : current_dir + '/wlcomp_x64/lib', required : true)
+current_dir = meson.current_source_dir()
+lcomp_lib_dir = current_dir + '/' + lcomp_dir + '/lib'
+lcomp_deps = cpp.find_library(lcomp_lib_name, dirs: lcomp_lib_dir, required: true)
 
-# Тестовое приложение, выводит данные в консоль
 lcardCmd_x64 = executable('lcardCmd_x64',
-    sources: src, 
-    include_directories: inc,
-    dependencies : deps
+    sources: src_test_bin, 
+    include_directories: inc_dirs,
+    dependencies : lcomp_deps
 )
 
+# Сборка pyd-файла при помощи pybind
 # Добавим pybind11
 pybind11 = subproject('pybind11')
-pybind11_dep = pybind11.get_variable('pybind11_dep')
-
-src_pybind = 'api_py/Pybind.cpp'
+pybind11_deps = pybind11.get_variable('pybind11_dep')
 
 # Добавим python
 pymod = import('python')
 py = pymod.find_installation('python3')
-py3_dep = py.dependency()
+py3_deps = py.dependency()
 
 # pyd-файл
-py.extension_module('lcard',
+src_pyd = [
+    'api_py/Pybind.cpp',
+
+    'api_cpp/LcardAdcReader.cpp',
+    'api_cpp/LcardAdcSettings.cpp',
+]
+
+py.extension_module(
+    'lcard',
     install: true,
-    sources: [src, src_pybind],
-    include_directories: inc,
+    sources: src_pyd,
+    include_directories: inc_dirs,
     subdir: current_dir,
-    dependencies: [deps, pybind11_dep, py3_dep]
+    dependencies: [lcomp_deps, pybind11_deps, py3_deps]
 )

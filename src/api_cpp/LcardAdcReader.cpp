@@ -1,7 +1,15 @@
 #include <algorithm>
 #include <iostream>
 
+#define INITGUID
+
+#ifdef __linux__
+	#include <dlfcn.h>
+#endif
+
 #include <LcardAdcReader.h>
+
+typedef IDaqLDevice* (*CREATEFUNCPTR)(ULONG Slot);
 
 
 LcardAdcReader::LcardAdcReader(const LcardAdcSettings& settings):
@@ -15,19 +23,47 @@ LcardAdcReader ::~LcardAdcReader()
 	closeADC("Close programm");
 }
 
+#ifdef _WIN64
+LUnknown* CallCreateInstance(ULONG slot) {
+   	HINSTANCE hComponent = ::LoadLibrary(strdup("lcomp64.dll"));
+   	if(!hComponent)
+		return 0;
+
+	CREATEFUNCPTR CreateInstance = (CREATEFUNCPTR)::GetProcAddress(hComponent,"CreateInstance");
+	if(!CreateInstance)
+		return 0;
+
+	return CreateInstance(slot);
+}
+#elif __linux__
+LUnknown* CallCreateInstance(ULONG slot) {
+	void* handle = dlopen("./liblcomp.so", RTLD_LAZY);
+	if(!handle)
+      std::cout << "Can't open liblcomp.so!!! " << dlerror() << std::endl;
+
+   	auto CreateInstance =(CREATEFUNCPTR) dlsym(handle,"CreateInstance");
+	char* error {};
+   	if((error = dlerror()) != nullptr) {
+      	std::cout << error << std::endl;
+		return nullptr;
+	}
+
+   	return CreateInstance(slot);
+}
+#endif
+
 bool LcardAdcReader::initDriverAdc()
 {
 	// Load library
-	HINSTANCE hComponent = CallCreateInstance(strdup("lcomp64.dll"));
+	LUnknown* pIUnknown = CallCreateInstance(this->slot);
 
-	LUnknown* pIUnknown = CreateInstance(slot);
 	if(!pIUnknown) {
 		closeADC("FAILED  -> CreateInstance");
 		return false;
 	}
 
 	HRESULT hr = pIUnknown->QueryInterface(IID_ILDEV, (void**)&pI);
-	if(!SUCCEEDED(hr)) {
+	if(hr) {
 		closeADC("Get IDaqLDevice failed");
 		return false;
 	}
@@ -152,7 +188,7 @@ bool LcardAdcReader::configureAdc()
 	std::cout << ".......... IsDacPresent " << pd.t5.IsDacPresent << std::endl;
 	std::cout << ".......... Quartz       " << pd.t5.Quartz << std::endl;
 
-	DWORD tm = this->bufferSize;
+	ULONG tm = this->bufferSize;
 	status = pI->RequestBufferStream(&tm, L_STREAM_ADC);
 	if(status != L_SUCCESS) {
 		closeADC("Fail RequestBufferStream");

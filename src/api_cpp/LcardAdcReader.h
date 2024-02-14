@@ -1,14 +1,19 @@
 #pragma once
 
-#include <iomanip>
-#include <objbase.h>
 #include <vector>
 #include <memory>
 
-#include <ioctl.h>
-#include <ifc_ldev.h>
 #include <e140cmd.h>
-#include <create.h>
+
+#ifdef _WIN64
+	#include <objbase.h>
+
+	#include <ioctl.h>
+	#include <ifc_ldev.h>
+#elif __linux__
+	#include <ifc_ldev.h>
+	#include <ioctl.h>
+#endif
 
 #include "LcardAdcSettings.h"
 
@@ -39,10 +44,10 @@ private:
 	// Вызываем для корректного завешения работы устройства
 	void closeADC(std::string msg);
 
+private:
 	// Указатель на интерфейс
 	std::unique_ptr<IDaqLDevice> pI;
 
-private:
 	LcardAdcSettings settings;
 
 	// Буффер данных
