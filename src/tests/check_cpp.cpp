@@ -21,9 +21,12 @@ int main(int argc, char *argv[])
         {0x20, 0x21, 0x22, 0x23, 0x24, 0x25},
 
         true,
-        true
+        true,
+		0,
+		2
 	);
 	LcardAdcReader adc(settings);
+	adc.start();
 
 	while(true) {
 		LcardAdcReader::OutDataType measures {adc.readAllChannelsLast()};

@@ -11,11 +11,14 @@ PYBIND11_MODULE(lcard, m) {
 
     py::class_<LcardAdcReader>(m, "LcardAdcE14")
         .def(py::init<const LcardAdcSettings&>())
-
+        .def("start", &LcardAdcReader::start)
+        .def("stop", &LcardAdcReader::stop)
         .def("readAllChannelsLast", &LcardAdcReader::readAllChannelsLast);
 
+    py::register_local_exception<LcardAdcReaderError>(m, "LcardAdcE14Error");
+
     py::class_<LcardAdcSettings>(m, "LcardAdcE14Settings")
-        .def(py::init<DataAquisitionType, double, double, double, SyncType, SyncSensitivity, SyncMode, uint64_t, uint64_t, uint64_t, ChannelsArray, bool, bool>())
+        .def(py::init<DataAquisitionType, double, double, double, SyncType, SyncSensitivity, SyncMode, uint64_t, uint64_t, uint64_t, ChannelsArray, bool, bool, uint32_t, uint32_t>())
 
         .def_readwrite("sample_type", &LcardAdcSettings::samleType)
         .def_readwrite("frame_sample_rate_khz", &LcardAdcSettings::frameSampleRateKhz)
@@ -32,7 +35,10 @@ PYBIND11_MODULE(lcard, m) {
         .def_readwrite("channels", &LcardAdcSettings::channels)
 
         .def_readwrite("irq_enabled", &LcardAdcSettings::irqEnabled)
-        .def_readwrite("adc_enabled", &LcardAdcSettings::adcEnabled);
+        .def_readwrite("adc_enabled", &LcardAdcSettings::adcEnabled)
+
+        .def_readwrite("slot", &LcardAdcSettings::slot)
+        .def_readwrite("buffer_pages_count", &LcardAdcSettings::bufferPagesCount);
 
     py::enum_<DataAquisitionType>(m, "DataAquisitionType")
         .value("SINGLE", DataAquisitionType::SINGLE)

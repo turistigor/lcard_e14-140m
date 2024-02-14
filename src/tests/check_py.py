@@ -1,4 +1,4 @@
-from lcard import LcardAdcE14, LcardAdcE14Settings, DataAquisitionType, SyncType, SyncSensitivity, SyncMode
+from lcard import LcardAdcE14, LcardAdcE14Error, LcardAdcE14Settings, DataAquisitionType, SyncType, SyncSensitivity, SyncMode
 
 
 if __name__ == '__main__':
@@ -26,11 +26,18 @@ if __name__ == '__main__':
         channels,
 
         True,
-        True
+        True,
+
+		0,
+		2,
 	)
 
-	dev = LcardAdcE14(settings)
-
-	while True:
-		data = dev.readAllChannelsLast()
-		print(data)
+	try:
+		adc = LcardAdcE14(settings)
+		adc.start()
+	except LcardAdcE14Error as ex:
+		print(ex)
+	else:
+		while True:
+			data = adc.readAllChannelsLast()
+			print(data)

@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <memory>
+#include <stdexcept>
 
 #include <e140cmd.h>
 
@@ -28,15 +29,16 @@ public:
 	LcardAdcReader(const LcardAdcSettings&);
 	~LcardAdcReader();
 
-	// Чтение данных c датчиков
+	void start();
+	void stop();
 	OutDataType readAllChannelsLast();
 
 private:
 	// Инициализация устройства
-	bool initDriverAdc();
+	void initDriverAdc();
 
 	// Установка параметров АЦП и настройка буфера чтения
-	bool configureAdc();
+	void configureAdc();
 
 	// Инициализация параметров чтения
 	void initParamADC();
@@ -45,10 +47,11 @@ private:
 	void closeADC(std::string msg);
 
 private:
-	// Указатель на интерфейс
+	// Работа с устройством
 	std::unique_ptr<IDaqLDevice> ldev;
 
-	LcardAdcSettings settings;
+	// Разные настройки
+	LcardAdcSettings cfg;
 
 	// Буффер данных
 	void* buffer;
@@ -57,20 +60,14 @@ private:
 	// адрес переменной синхронизации (указатель на последний записанный байт в большом кольцевом буфере)
 	ULONG* sync = nullptr;
 
-	// Номер слота, для которого создается объект
-	ULONG slot = 0;
-
-	ULONG status;
-
-	// Параметры виртуалльного слота
-	SLOT_PAR sl;
-
-	PLATA_DESCR_U2 pd;
-
 	// Параметры сбора данных платы
 	ADC_PAR adcPar;
 
-	bool error = false;
-
 	static constexpr uint8_t ADC_SAMPLES_COUNT {32};
+};
+
+
+struct LcardAdcReaderError: public std::runtime_error {
+	LcardAdcReaderError(char const* const msg);
+	virtual ~LcardAdcReaderError() = default;
 };

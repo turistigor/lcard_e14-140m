@@ -17,7 +17,10 @@ LcardAdcSettings::LcardAdcSettings(
     ChannelsArray channels,
 
     bool irqEnabled,
-    bool adcEnabled
+    bool adcEnabled,
+
+    uint32_t slot,
+    uint32_t bufferPagesCount
 ): 
     samleType(samleType),
     frameSampleRateKhz(frameSampleRateKhz),
@@ -31,5 +34,7 @@ LcardAdcSettings::LcardAdcSettings(
     channelsCount(channelsCount),
     channels(channels),
     irqEnabled(irqEnabled),
-    adcEnabled(adcEnabled)
+    adcEnabled(adcEnabled),
+    slot(slot),
+    bufferPagesCount(bufferPagesCount)
 { }

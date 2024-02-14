@@ -46,24 +46,32 @@ struct LcardAdcSettings {
         ChannelsArray channels,
 
         bool irqEnabled,
-        bool adcEnabled
+        bool adcEnabled,
+
+        uint32_t slot = 0,
+        uint32_t bufferPagesCount = 2
     );
     ~LcardAdcSettings() = default;
 
-    DataAquisitionType samleType;      // AutoInit
-    double frameSampleRateKhz;       // dRate
-    double betweenFramesMs;           // dKadr
-    double timerScale;                 // dScale
+    // params from ADC_PAR
+    DataAquisitionType samleType;       // AutoInit
+    double frameSampleRateKhz;          // dRate
+    double betweenFramesMs;             // dKadr
+    double timerScale;                  // dScale
 
-    SyncType syncType;                 // SynchroType
-    SyncSensitivity syncSensitivity;   // SynchroSensitivity
-    SyncMode syncMode;                 // SynchroMode
-    uint64_t syncChannel;              // AdChannel
-    uint64_t syncThrashold;            // AdPorog
+    SyncType syncType;                  // SynchroType
+    SyncSensitivity syncSensitivity;    // SynchroSensitivity
+    SyncMode syncMode;                  // SynchroMode
+    uint64_t syncChannel;               // AdChannel
+    uint64_t syncThrashold;             // AdPorog
 
-    uint16_t channelsCount;      // NCh
+    uint16_t channelsCount;             // NCh
     std::array<uint64_t, 128> channels; // Chn
 
-    bool irqEnabled;                   // IrqEna
-    bool adcEnabled;                   // AdcEna
+    bool irqEnabled;                    // IrqEna
+    bool adcEnabled;                    // AdcEna
+
+    // other params
+    uint32_t slot;
+    uint32_t bufferPagesCount;
 };
