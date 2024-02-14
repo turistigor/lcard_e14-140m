@@ -8,10 +8,10 @@ src_test_bin = [
 
 # Добавим библиотеку lcomp
 if build_machine.system() == 'windows'
-    lcomp_dir = 'wlcomp_x64'
+    lcomp_dir = 'lcomp/windows'
     lcomp_lib_name = 'wlcomp64'
 elif build_machine.system() == 'linux'
-    lcomp_dir = 'linux_lcomp_x64'
+    lcomp_dir = 'lcomp/linux'
     lcomp_lib_name = 'lcomp'
 endif
 inc_dirs = include_directories('api_cpp', lcomp_dir + '/include')
