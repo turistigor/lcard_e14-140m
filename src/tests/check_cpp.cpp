@@ -21,9 +21,7 @@ int main(int argc, char *argv[])
         {0x20, 0x21, 0x22, 0x23, 0x24, 0x25},
 
         true,
-        true,
-		0,
-		2
+        true
 	);
 	LcardAdcReader adc(settings);
 	adc.start();

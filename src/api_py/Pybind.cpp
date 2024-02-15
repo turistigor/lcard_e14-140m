@@ -17,8 +17,11 @@ PYBIND11_MODULE(lcard, m) {
 
     py::register_local_exception<LcardAdcReaderError>(m, "LcardAdcE14Error");
 
+    // Constructors were duplicated to implement defaults args in python
     py::class_<LcardAdcSettings>(m, "LcardAdcE14Settings")
         .def(py::init<DataAquisitionType, double, double, double, SyncType, SyncSensitivity, SyncMode, uint64_t, uint64_t, uint64_t, ChannelsArray, bool, bool, uint32_t, uint32_t>())
+        .def(py::init<DataAquisitionType, double, double, double, SyncType, SyncSensitivity, SyncMode, uint64_t, uint64_t, uint64_t, ChannelsArray, bool, bool, uint32_t>())
+        .def(py::init<DataAquisitionType, double, double, double, SyncType, SyncSensitivity, SyncMode, uint64_t, uint64_t, uint64_t, ChannelsArray, bool, bool>())
 
         .def_readwrite("sample_type", &LcardAdcSettings::samleType)
         .def_readwrite("frame_sample_rate_khz", &LcardAdcSettings::frameSampleRateKhz)
