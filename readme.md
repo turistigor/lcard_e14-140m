@@ -46,8 +46,12 @@ You should also install:
 pip install oyaml pyzpaq
 ```
 - OS driver:
-    - windows: https://www.lcard.ru/download/lcomp.exe
-    - linux: ???
+    - windows: [lcomp](https://www.lcard.ru/download/lcomp.exe)
+    - linux:
+        - install the following packages from [here](https://build.opensuse.org/project/show/home:l-card) or from [here](https://download.opensuse.org/repositories/home:/l-card/):
+            - [lcomp-dkms](https://build.opensuse.org/package/show/home:l-card/lcomp-dkms)
+            - [liblcomp](https://build.opensuse.org/package/show/home:l-card/liblcomp)
+            - [liblcomp-dev](https://download.opensuse.org/repositories/home:/l-card/Debian_9.0/amd64/liblcomp1-dev_1.58.2_amd64.deb)
 
 ## Build
 
@@ -108,7 +112,8 @@ There are several parameters which manage mentioned buffers. They are declared i
 
 
 ### References:
-- Well-structured softwae information, [доки и примеры](https://www.lcard.ru/support/developer)
+- Well-structured software information, [доки и примеры](https://www.lcard.ru/support/developer)
+- [How to use Linux repos](https://www.lcard.ru/download/lcard_linux_distributions.pdf) 
 - Source codes [github ](https://gitlab.com/l-card)
 - Python examples [github](https://github.com/GlendenCrunch/lcard-python)
 - Weak-structured [files: manuals, libs, drivers, etc.](https://www.lcard.ru/download/)
