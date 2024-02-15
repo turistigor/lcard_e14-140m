@@ -92,7 +92,7 @@ void LcardAdcReader::start()
 		closeADC("Fail StartLDevice");
 		throw LcardAdcReaderError {"Lcard ADC: data reading start failed."};
 	}
-	
+
 	std::cout << "Data reading has been started" << std::endl;
 }
 
