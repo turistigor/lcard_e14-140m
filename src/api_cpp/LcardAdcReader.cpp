@@ -3,13 +3,8 @@
 
 #define INITGUID
 
-#ifdef __linux__
-	#include <dlfcn.h>
-#endif
-
-#include <LcardAdcReader.h>
-
-typedef IDaqLDevice* (*CREATEFUNCPTR)(ULONG Slot);
+#include "../lcomp/bindings.h"
+#include "LcardAdcReader.h"
 
 
 LcardAdcReader::LcardAdcReader(const LcardAdcSettings& settings):
@@ -26,41 +21,11 @@ LcardAdcReader::~LcardAdcReader()
 	closeADC("Close programm");
 }
 
-#ifdef _WIN64
-LUnknown* CallCreateInstance(ULONG slot)
-{
-   	HINSTANCE hComponent = ::LoadLibrary(strdup("lcomp64.dll"));
-   	if(!hComponent)
-		return nullptr;
-
-	CREATEFUNCPTR CreateInstance = (CREATEFUNCPTR)::GetProcAddress(hComponent,"CreateInstance");
-	if(!CreateInstance)
-		return nullptr;
-
-	return CreateInstance(slot);
-}
-#elif __linux__
-LUnknown* CallCreateInstance(ULONG slot)
-{
-	void* handle = dlopen("./liblcomp.so", RTLD_LAZY);
-	if(!handle)
-      std::cout << "Can't open liblcomp.so!!! " << dlerror() << std::endl;
-
-   	auto CreateInstance =(CREATEFUNCPTR) dlsym(handle,"CreateInstance");
-	char* error {};
-   	if((error = dlerror()) != nullptr) {
-      	std::cout << error << std::endl;
-		return nullptr;
-	}
-
-   	return CreateInstance(slot);
-}
-#endif
-
 void LcardAdcReader::initDriverAdc()
 {
 	// Load library
-	LUnknown* pIUnknown = CallCreateInstance(this->cfg.slot);
+	auto CreateInstance = getCreateInstance();
+	LUnknown* pIUnknown = CreateInstance(this->cfg.slot);
 
 	if(!pIUnknown) {
 		closeADC("FAILED  -> CreateInstance");

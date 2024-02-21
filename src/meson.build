@@ -1,4 +1,5 @@
 # Тестовое приложение, выводит данные в консоль
+
 src_test_bin = [
     'tests/check_cpp.cpp',
 
@@ -10,11 +11,15 @@ src_test_bin = [
 if build_machine.system() == 'windows'
     lcomp_dir = 'lcomp/windows'
     lcomp_lib_name = 'wlcomp64'
+    src_test_bin += 'lcomp/windows/bindings.cpp'
 elif build_machine.system() == 'linux'
     lcomp_dir = 'lcomp/linux'
     lcomp_lib_name = 'lcomp'
+    src_test_bin += 'lcomp/linux/bindings.cpp'
 endif
-inc_dirs = include_directories('api_cpp', lcomp_dir + '/include')
+inc_dirs = include_directories(
+    'api_cpp', lcomp_dir, lcomp_dir + '/include', 'utils', 
+)
 
 cpp = meson.get_compiler('cpp')
 current_dir = meson.current_source_dir()
@@ -44,6 +49,11 @@ src_pyd = [
     'api_cpp/LcardAdcReader.cpp',
     'api_cpp/LcardAdcSettings.cpp',
 ]
+if build_machine.system() == 'windows'
+    src_pyd += 'lcomp/windows/bindings.cpp'
+elif build_machine.system() == 'linux'
+    src_pyd += 'lcomp/linux/bindings.cpp'
+endif
 
 py.extension_module(
     'lcard',

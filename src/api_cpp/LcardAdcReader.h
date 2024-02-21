@@ -4,8 +4,6 @@
 #include <memory>
 #include <stdexcept>
 
-#include <e140cmd.h>
-
 #ifdef _WIN64
 	#include <objbase.h>
 
