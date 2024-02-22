@@ -4,24 +4,24 @@
 #include <array>
 
 
-enum SyncType {
+enum class SyncType {
     DIGITAL_SYNC=0,
     RATE_SYNC,
     ANALOG_SYNC,
     NO_SINK,
 };
 
-enum SyncSensitivity {
+enum class SyncSensitivity {
     ANALOG_SYNC_BY_LEVEL=0,
     ANALOG_SYNC_BY_EDGE
 };
 
-enum SyncMode {
+enum class SyncMode {
     HIGHER_OR_RISING=0,
     LOWER_OR_FALLING
 };
 
-enum DataAquisitionType {
+enum class DataAquisitionType {
     SINGLE=0,
     CYCLIC
 };
