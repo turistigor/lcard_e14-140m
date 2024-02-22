@@ -67,6 +67,15 @@ meson compile -C build-release
 meson install -C build-release 
 ```
 
+## Develop
+### Format
+To run clang-format run the command:
+```shell
+clang-format -i ./src/**/*.cpp ./src/**/*.h
+```
+
+[Usefull tool](https://zed0.co.uk/clang-format-configurator/) to visualize settings.
+
 ## Lcard
 
 ### Secret knowledge
