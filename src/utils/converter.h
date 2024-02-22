@@ -1,7 +1,6 @@
 #pragma once
 #include <functional>
 
-
 template <typename RawFunc, typename Ret, typename... Args>
 struct FarProc2StdFunc {
     // To convert functions invoked from dll/so to std::function.
@@ -12,8 +11,9 @@ struct FarProc2StdFunc {
     using funcType = Ret (*)(Args...);
     using stdFuncType = std::function<Ret(Args...)>;
 
-    static stdFuncType cast(const RawFunc farProc) {
-        funcType funcPtr {reinterpret_cast<funcType>(farProc)};
+    static stdFuncType cast(const RawFunc farProc)
+    {
+        funcType funcPtr { reinterpret_cast<funcType>(farProc) };
         return stdFuncType(funcPtr);
     }
 };

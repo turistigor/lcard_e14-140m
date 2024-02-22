@@ -1,28 +1,27 @@
 #pragma once
 
-#include <stdexcept>
 #include <array>
-
+#include <stdexcept>
 
 enum class SyncType {
-    DIGITAL_SYNC=0,
+    DIGITAL_SYNC = 0,
     RATE_SYNC,
     ANALOG_SYNC,
     NO_SINK,
 };
 
 enum class SyncSensitivity {
-    ANALOG_SYNC_BY_LEVEL=0,
+    ANALOG_SYNC_BY_LEVEL = 0,
     ANALOG_SYNC_BY_EDGE
 };
 
 enum class SyncMode {
-    HIGHER_OR_RISING=0,
+    HIGHER_OR_RISING = 0,
     LOWER_OR_FALLING
 };
 
 enum class DataAquisitionType {
-    SINGLE=0,
+    SINGLE = 0,
     CYCLIC
 };
 
@@ -49,27 +48,26 @@ struct LcardAdcSettings {
         bool adcEnabled,
 
         uint32_t slot = 0,
-        uint32_t bufferPagesCount = 2
-    );
+        uint32_t bufferPagesCount = 2);
     ~LcardAdcSettings() = default;
 
     // params from ADC_PAR
-    DataAquisitionType samleType;       // AutoInit
-    double frameSampleRateKhz;          // dRate
-    double betweenFramesMs;             // dKadr
-    double timerScale;                  // dScale
+    DataAquisitionType samleType; // AutoInit
+    double frameSampleRateKhz; // dRate
+    double betweenFramesMs; // dKadr
+    double timerScale; // dScale
 
-    SyncType syncType;                  // SynchroType
-    SyncSensitivity syncSensitivity;    // SynchroSensitivity
-    SyncMode syncMode;                  // SynchroMode
-    uint64_t syncChannel;               // AdChannel
-    uint64_t syncThrashold;             // AdPorog
+    SyncType syncType; // SynchroType
+    SyncSensitivity syncSensitivity; // SynchroSensitivity
+    SyncMode syncMode; // SynchroMode
+    uint64_t syncChannel; // AdChannel
+    uint64_t syncThrashold; // AdPorog
 
-    uint16_t channelsCount;             // NCh
+    uint16_t channelsCount; // NCh
     std::array<uint64_t, 128> channels; // Chn
 
-    bool irqEnabled;                    // IrqEna
-    bool adcEnabled;                    // AdcEna
+    bool irqEnabled; // IrqEna
+    bool adcEnabled; // AdcEna
 
     // other params
     uint32_t slot;

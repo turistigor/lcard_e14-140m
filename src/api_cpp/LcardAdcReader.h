@@ -1,71 +1,71 @@
 #pragma once
 
-#include <vector>
 #include <memory>
 #include <stdexcept>
+#include <vector>
 
+// clang-format off
+// because the order of includes is importatant
 #ifdef _WIN64
-	#include <objbase.h>
+#include <objbase.h>
 
-	#include <ioctl.h>
-	#include <ifc_ldev.h>
+#include <ioctl.h>
+#include <ifc_ldev.h>
 #elif __linux__
-	#include <ifc_ldev.h>
-	#include <ioctl.h>
+#include <ifc_ldev.h>
+#include <ioctl.h>
 #endif
+// clang-format on
 
 #include "LcardAdcSettings.h"
 
-
-class LcardAdcReader
-{
+class LcardAdcReader {
 public:
-	using MeasureType = short;
-	using OutDataType = std::vector<MeasureType>;
+    using MeasureType = short;
+    using OutDataType = std::vector<MeasureType>;
 
-	LcardAdcReader() = delete;
-	LcardAdcReader(const LcardAdcSettings&);
-	~LcardAdcReader();
+    LcardAdcReader() = delete;
+    LcardAdcReader(const LcardAdcSettings&);
+    ~LcardAdcReader();
 
-	void start();
-	void stop();
-	OutDataType readAllChannelsLast();
-
-private:
-	// Инициализация устройства
-	void initDriverAdc();
-
-	// Установка параметров АЦП и настройка буфера чтения
-	void configureAdc();
-
-	// Инициализация параметров чтения
-	void initParamADC();
-
-	// Вызываем для корректного завешения работы устройства
-	void closeADC(std::string msg);
+    void start();
+    void stop();
+    OutDataType readAllChannelsLast();
 
 private:
-	// Работа с устройством
-	std::unique_ptr<IDaqLDevice> ldev;
+    // Инициализация устройства
+    void initDriverAdc();
 
-	// Разные настройки
-	LcardAdcSettings cfg;
+    // Установка параметров АЦП и настройка буфера чтения
+    void configureAdc();
 
-	// Буффер данных
-	void* buffer;
-	uint64_t bufferSize;
+    // Инициализация параметров чтения
+    void initParamADC();
 
-	// адрес переменной синхронизации (указатель на последний записанный байт в большом кольцевом буфере)
-	ULONG* sync = nullptr;
+    // Вызываем для корректного завешения работы устройства
+    void closeADC(std::string msg);
 
-	// Параметры сбора данных платы
-	ADC_PAR adcPar;
+private:
+    // Работа с устройством
+    std::unique_ptr<IDaqLDevice> ldev;
 
-	static constexpr uint8_t ADC_SAMPLES_COUNT {32};
+    // Разные настройки
+    LcardAdcSettings cfg;
+
+    // Буффер данных
+    void* buffer;
+    uint64_t bufferSize;
+
+    // адрес переменной синхронизации (указатель на последний записанный байт в большом кольцевом буфере)
+    ULONG* sync = nullptr;
+
+    // Параметры сбора данных платы
+    ADC_PAR adcPar;
+
+    static constexpr uint8_t ADC_SAMPLES_COUNT { 32 };
 };
 
-
-struct LcardAdcReaderError: public std::runtime_error {
-	LcardAdcReaderError(char const* const msg);
-	virtual ~LcardAdcReaderError() = default;
+struct LcardAdcReaderError : public std::runtime_error {
+    LcardAdcReaderError(char const* const msg);
+    virtual ~LcardAdcReaderError() = default;
 };

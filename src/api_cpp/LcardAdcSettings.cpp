@@ -1,6 +1,5 @@
 #include "LcardAdcSettings.h"
 
-
 LcardAdcSettings::LcardAdcSettings(
     DataAquisitionType samleType,
     double frameSampleRateKhz,
@@ -20,21 +19,21 @@ LcardAdcSettings::LcardAdcSettings(
     bool adcEnabled,
 
     uint32_t slot,
-    uint32_t bufferPagesCount
-): 
-    samleType(samleType),
-    frameSampleRateKhz(frameSampleRateKhz),
-    betweenFramesMs(betweenFramesMs),
-    timerScale(timerScale),
-    syncType(syncType),
-    syncSensitivity(syncSensitivity),
-    syncMode(syncMode),
-    syncChannel(syncChannel),
-    syncThrashold(syncThrashold),
-    channelsCount(channelsCount),
-    channels(channels),
-    irqEnabled(irqEnabled),
-    adcEnabled(adcEnabled),
-    slot(slot),
-    bufferPagesCount(bufferPagesCount)
-{ }
+    uint32_t bufferPagesCount)
+    : samleType(samleType)
+    , frameSampleRateKhz(frameSampleRateKhz)
+    , betweenFramesMs(betweenFramesMs)
+    , timerScale(timerScale)
+    , syncType(syncType)
+    , syncSensitivity(syncSensitivity)
+    , syncMode(syncMode)
+    , syncChannel(syncChannel)
+    , syncThrashold(syncThrashold)
+    , channelsCount(channelsCount)
+    , channels(channels)
+    , irqEnabled(irqEnabled)
+    , adcEnabled(adcEnabled)
+    , slot(slot)
+    , bufferPagesCount(bufferPagesCount)
+{
+}
