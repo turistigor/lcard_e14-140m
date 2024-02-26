@@ -1,0 +1,9 @@
+./vscode
+./subprojects
+./build*
+
+./src/lcomp
+./src/meson.build
+
+meson.build
+*.md

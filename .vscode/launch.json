@@ -1,0 +1,58 @@
+{
+    // Используйте IntelliSense, чтобы узнать о возможных атрибутах.
+    // Наведите указатель мыши, чтобы просмотреть описания существующих атрибутов.
+    // Для получения дополнительной информации посетите: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "check-py-dbg",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "check_py.py",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/build-dbg/src",
+            },
+            "cwd": "${workspaceFolder}/src/tests",
+            "preLaunchTask": "compile dbg",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "check-cpp-dbg",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-dbg/src/lcardCmd_x64.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "./",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "compile dbg",
+        },
+        {
+            "name": "check-py-release",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "check_py.py",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/build-release/src",
+            },
+            "cwd": "${workspaceFolder}/src/tests",
+            "preLaunchTask": "compile release",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "check-cpp-release",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-release/src/lcardCmd_x64.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "./",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "compile release",
+        }
+    ]
+}

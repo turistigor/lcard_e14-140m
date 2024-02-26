@@ -1,5 +1,6 @@
-// ╨╜╨╛╨╝╨╡╤А╨░ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╤Л╤Е ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤М╤Б╨║╨╕╤Е ╨╖╨░╨┐╤А╨╛╤Б╨╛╨▓ ╨┤╨╗╤П USB (vendor request)
-#pragma once
+#ifndef _E140CMD_H
+#define _E140CMD_H
+// номера доступных пользовательских запросов для USB (vendor request)
 #define V_RESET_DSP_E140			0
 #define V_PUT_ARRAY_E140			1
 #define V_GET_ARRAY_E140			2
@@ -32,3 +33,5 @@
 #define L_BIOS_VERSION_E140         0x1080
 #define L_DESCRIPTOR_BASE_E140      0x2780
 #define L_RAM_E140                  0x8000
+
+#endif

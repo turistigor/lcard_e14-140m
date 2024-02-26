@@ -1,0 +1,93 @@
+{
+	"version": "2.0.0",
+	"windows": {
+		"options": {
+			"shell": {
+				"executable": "cmd.exe",
+				"args": [
+					"/C",
+					"\"${env:programfiles}/Microsoft Visual Studio/2022/Community/VC/Auxiliary/Build/vcvars64.bat\"",
+					"&&"
+				]
+			},
+		}
+	},
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "setup dbg",
+			"command": "meson",
+			"args": [
+				"setup",
+				"build-dbg",
+			],
+            "options": {"env": {"PYTHONUTF8": "0"}},
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+            "dependsOn":["clean dbg"]
+		},
+        {
+			"type": "shell",
+			"label": "clean dbg",
+			"command": "rm",
+			"args": ["-rf", "build-dbg"],
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+		},
+        {
+			"type": "shell",
+			"label": "compile dbg",
+			"command": "meson",
+			"args": [
+				"compile", "-C", "build-dbg"
+			],
+            "options": {"env": {"PYTHONUTF8": "0"}},
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+		},
+		{
+			"type": "shell",
+			"label": "setup release",
+			"command": "meson",
+			"args": [
+				"setup",
+				"build-release",
+			],
+            "options": {"env": {"PYTHONUTF8": "0"}},
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+            "dependsOn":["clean release"]
+		},
+        {
+			"type": "shell",
+			"label": "clean release",
+			"command": "rm",
+			"args": ["-rf", "build-release"],
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+		},
+        {
+			"type": "shell",
+			"label": "compile release",
+			"command": "meson",
+			"args": [
+				"compile", "-C", "build-release"
+			],
+            "options": {"env": {"PYTHONUTF8": "0"}},
+			"problemMatcher": "$msCompile",
+			"group": {
+				"kind": "build",
+			},
+		},
+    ]
+}
