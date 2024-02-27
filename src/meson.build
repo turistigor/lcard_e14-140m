@@ -67,6 +67,7 @@ install_data('deploy/pyproject.toml', install_dir :  build_dir + '/deploy')
 py.extension_module(
     'lcard',
     install: true,
+    install_dir : build_dir + '/deploy/stw_probe_lcard',
     sources: src_pyd,
     include_directories: inc_dirs,
     subdir: current_dir,
