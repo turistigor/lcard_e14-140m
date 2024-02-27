@@ -3,7 +3,7 @@ name = "stw_probe_lcard"
 version = "0.1.0"
 description = ""
 readme = "readme.md"
-authors = [""]
+authors = ["Igor Mikheichev <i.mikheichev@1440.space>"]
 packages = [
     { include = 'stw_probe_lcard'},
 ]

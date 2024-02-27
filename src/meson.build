@@ -56,13 +56,14 @@ elif build_machine.system() == 'linux'
 endif
 
 # Настройка deploy
-build_dir = meson.current_build_dir()
+build_dir = meson.project_build_root()
+source_root = meson.source_root()
 
-install_data('deploy/__init__.py', install_dir : build_dir + '/deploy/stw_probe_lcard')
-install_data('deploy/build.py', install_dir : build_dir + '/deploy')
-install_data('deploy/readme.md', install_dir :  build_dir + '/deploy')
-install_data('deploy/.gitignore', install_dir : build_dir)
-install_data('deploy/pyproject.toml', install_dir :  build_dir + '/deploy')
+install_data(source_root + '/deploy/__init__.py', install_dir : build_dir + '/deploy/stw_probe_lcard')
+install_data(source_root + '/deploy/build.py', install_dir : build_dir + '/deploy')
+install_data(source_root + '/deploy/readme.md', install_dir :  build_dir + '/deploy')
+install_data(source_root + '/deploy/.gitignore', install_dir : build_dir)
+install_data(source_root + '/deploy/pyproject.toml', install_dir :  build_dir + '/deploy')
 
 py.extension_module(
     'lcard',
@@ -70,6 +71,5 @@ py.extension_module(
     install_dir : build_dir + '/deploy/stw_probe_lcard',
     sources: src_pyd,
     include_directories: inc_dirs,
-    subdir: current_dir,
     dependencies: [lcomp_deps, pybind11_deps, py3_deps]
 )
