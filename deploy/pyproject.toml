@@ -16,11 +16,11 @@ generate-setup-file = true
 python = "^3.10"
 
 [build-system]
-requires = ["setuptools"]
+requires = ["poetry-core>=1.0.0", "setuptools"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry-dynamic-versioning]
-enable = true
+enable = false
 
 [[tool.poetry.source]]
 name = "nexus"
@@ -32,3 +32,4 @@ secondary = false
 name = "space"
 url = "https://nexus.1440.space/repository/pypiserver-proxy/"
 secondary = true
+
