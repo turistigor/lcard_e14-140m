@@ -100,7 +100,7 @@ columns 8
         ch_1_s["..."]
         ch_2_1["ch_0"]
         ch_2_2["ch_1"]
-        ch_3_s["..."]
+        ch_2_s["..."]
     end
     IrqSteps["..."]
 ```
