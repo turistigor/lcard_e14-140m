@@ -1,20 +1,16 @@
-import setuptools
-import platform
+import setuptools, platform
 
-cur_ptatform = ''
-if platform.system() == 'Linux':
-    cur_ptatform = 'linux_x86_64'
-else:
-    cur_ptatform = 'win_amd64'
-
+'''
+"setuptools" uses the default data, 
+the values from this script are not applied and are here as a sample, 
+for possible further refinement
+'''
 def build(setup_kwargs):
-
-    # Run targeted build separately as poetry does not support target builds yet
     try:
         setuptools.setup(
             **setup_kwargs, 
             options = { 
-                'bdist_wheel': { 'plat_name': cur_ptatform },
+                'bdist_wheel': { 'plat_name': platform.system() },
             }
         )
     except:
