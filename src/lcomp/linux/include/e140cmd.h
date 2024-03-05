@@ -1,6 +1,6 @@
 #ifndef _E140CMD_H
 #define _E140CMD_H
-// номера доступных пользовательских запросов для USB (vendor request)
+
 #define V_RESET_DSP_E140			0
 #define V_PUT_ARRAY_E140			1
 #define V_GET_ARRAY_E140			2

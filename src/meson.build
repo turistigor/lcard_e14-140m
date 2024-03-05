@@ -55,11 +55,21 @@ elif build_machine.system() == 'linux'
     src_pyd += 'lcomp/linux/bindings.cpp'
 endif
 
+# Настройка deploy
+build_dir = meson.project_build_root()
+source_root = meson.source_root()
+
+install_data(source_root + '/deploy/__init__.py', install_dir : build_dir + '/deploy/stw_probe_lcard')
+install_data(source_root + '/deploy/build.py', install_dir : build_dir + '/deploy')
+install_data(source_root + '/deploy/readme.md', install_dir :  build_dir + '/deploy')
+install_data(source_root + '/deploy/.gitignore', install_dir : build_dir)
+install_data(source_root + '/deploy/pyproject.toml', install_dir :  build_dir + '/deploy')
+
 py.extension_module(
     'lcard',
     install: true,
+    install_dir : build_dir + '/deploy/stw_probe_lcard',
     sources: src_pyd,
     include_directories: inc_dirs,
-    subdir: current_dir,
     dependencies: [lcomp_deps, pybind11_deps, py3_deps]
 )

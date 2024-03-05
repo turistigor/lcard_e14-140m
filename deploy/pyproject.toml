@@ -1,0 +1,35 @@
+[tool.poetry]
+name = "stw_probe_lcard"
+version = "0.1.0"
+description = ""
+readme = "readme.md"
+authors = ["Igor Mikheichev <i.mikheichev@1440.space>"]
+packages = [
+    { include = 'stw_probe_lcard'},
+]
+
+[tool.poetry.build]
+script = "build.py"
+generate-setup-file = true
+
+[tool.poetry.dependencies]
+python = "^3.10"
+
+[build-system]
+requires = ["poetry-core>=1.0.0", "setuptools"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry-dynamic-versioning]
+enable = true
+
+[[tool.poetry.source]]
+name = "nexus"
+url = "https://pypi.1440.space/repository/pypi_all/simple"
+default = true
+secondary = false
+
+[[tool.poetry.source]]
+name = "space"
+url = "https://nexus.1440.space/repository/pypiserver-proxy/"
+secondary = true
+

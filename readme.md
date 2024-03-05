@@ -65,7 +65,17 @@ The project is assembled using build system Meson:
 meson setup -Dbuildtype=release build-release
 meson compile -C build-release
 meson install -C build-release 
+cd build-release/deploy
+poetry build
 ```
+
+## Deploy
+
+The result of executing the command "Poetry build" is the package *.whl:
+"stw_probe_lcard-0.1.0-cp310-cp310-manylinux_2_36_x86_64.whl"
+
+Where, the wheel file name is - {distribution}-{version}-{build tag}-{python tag}-{abi tag}-{platform tag}.whl
+Here "platform tag" means - wheel tagged manylinux_x_y shall work on any distro linux based on glibc>=x.y
 
 ## Develop
 ### Format
