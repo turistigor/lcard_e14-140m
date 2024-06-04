@@ -1,50 +1,41 @@
+# Adc Lcard E14-140M
+C++ and Python API for the Lcard E14-140M devices.
+Python API is used at the stw-device-service as a low level tool.
 
-# Building lcard
 
-## Supported compilers
+## The table of content
+
+Steps to build a library with the API:
+- Setup [requirements](#requirements)
+- [Compile](#compile) the library
+- [Create a whl-package](#deploy)
+
+Additional information:
+- [Development](#development)
+- [Lcard secret knowledge](#lcard-secret-knowledge)
+
+### Requirements
+
+To work with the project, you will need to install:
+- [Compiler](#supported-compilers)
+- [Python 3 (x86)](https://www.python.org/downloads/windows/)
+- [Ninja](https://github.com/ninja-build/ninja/releases)
+- [Meson 1.0.0](https://github.com/mesonbuild/meson/releases/tag/1.0.0)
+- [Python dependencies](#python-dependencies)
+- [Lcard drivers](#lcard-drivers)
+
+### Supported compilers
 
 | OS      | Compiler |   
 |---------|----------|   
-| Windows | MSVC 19 (x86) |   
+| Windows | MSVC 19 (x86) |
 
-## Requirements
-
-To work with the project, you will need to install:
-
-- Python 3 (x86)
-- Ninja
-- Meson
-
-## Windows
-
-### Compilers used
-
-CMake and Meson are used to build the project
-
-| Build system | Version |
-|--------------|---------|
-|     Meson    |  1.0.0  |
-
-
-### Installing and Configuring Meson
-
-For Meson to work, you will need to install
-
-- [Python 3 (x86)](https://www.python.org/downloads/windows/)
-- [Ninja](https://github.com/ninja-build/ninja/releases)
-
-You can install Meson using the installer by downloading it from the link:
-
-- [Meson 1.0.0](https://github.com/mesonbuild/meson/releases/tag/1.0.0)
-
-
-### Installing requirements
-
-You should also install:
-- python 3 dependencies:
+### Python dependencies
 ```
 pip install oyaml pyzpaq
 ```
+
+### Lcard drivers
 - OS driver:
     - windows: [lcomp](https://www.lcard.ru/download/lcomp.exe)
     - linux:
@@ -53,15 +44,12 @@ pip install oyaml pyzpaq
             - [liblcomp](https://build.opensuse.org/package/show/home:l-card/liblcomp)
             - [liblcomp-dev](https://download.opensuse.org/repositories/home:/l-card/Debian_9.0/amd64/liblcomp1-dev_1.58.2_amd64.deb)
 
-## Build
+## Compile
 
 The project is assembled using build system Meson:
 
-1) In the terminal, go to the root directory of the project
-
-2) Enter the commands sequentially
-
 ```
+cd <project_dir>
 meson setup -Dbuildtype=release build-release
 meson compile -C build-release
 meson install -C build-release 
@@ -77,7 +65,7 @@ The result of executing the command "Poetry build" is the package *.whl:
 Where, the wheel file name is - {distribution}-{version}-{build tag}-{python tag}-{abi tag}-{platform tag}.whl
 Here "platform tag" means - wheel tagged manylinux_x_y shall work on any distro linux based on glibc>=x.y
 
-## Develop
+## Development
 ### Format
 To run clang-format run the command:
 ```shell
@@ -86,15 +74,14 @@ clang-format -i ./src/**/*.cpp ./src/**/*.h
 
 [Usefull tool](https://zed0.co.uk/clang-format-configurator/) to visualize settings.
 
-## Lcard
-
-### Secret knowledge
-The ADC device has a buffer (`HWB`). The program has its own buffer (big ring buffer, `BRB`). The ADC can be configured to use 16 or 32 physical channels. A user can configure the application to read some of them through the logical channels. Example: physical channels 5 and 6 can be read from logical channels 0 and 1.  
+## Lcard secret knowledge
+The ADC device has a buffer (`HWB`). The program has its own buffer (big ring buffer, `BRB`). The ADC can be configured to use 16 or 32 physical channels. A user can configure the application to read some of them through the logical channels. Example: physical channels 5 and 6 can be read from logical channels 0 and 1.
 
 `BRB structure`:
+
 ```mermaid
 block-beta
-columns 8
+columns 5
     IrqStep_1
     IrqStep_2
     block: IrqStep_3
@@ -108,10 +95,11 @@ columns 8
         ch_1_s["..."]
         ch_2_1["ch_0"]
         ch_2_2["ch_1"]
-        ch_3_s["..."]
+        ch_2_s["..."]
     end
     IrqSteps["..."]
 ```
+
 `ch_x` - measure from the ADC logical channel, x - logical number.
 
 `IrqStep` - a copy of the HWB buffer in the PC RAM. Its size `MUST` be: 
