@@ -8,7 +8,7 @@
 
 CreateInstanceType getCreateInstance()
 {
-	static constexpr const char* lcomp_so {"./liblcomp.so"};
+	static constexpr const char* lcomp_so {"liblcomp.so"};
 	void* handle = dlopen(lcomp_so, RTLD_LAZY);
 	if(!handle)
       std::cout << "Can't open '" << lcomp_so << "' (" << dlerror() << ")." << std::endl;
