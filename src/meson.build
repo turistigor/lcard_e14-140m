@@ -59,7 +59,7 @@ endif
 build_dir = meson.project_build_root()
 source_root = meson.source_root()
 
-install_data(source_root + '/deploy/__init__.py', install_dir : build_dir + '/deploy/stw_probe_lcard')
+install_data(source_root + '/deploy/__init__.py', install_dir : build_dir + '/deploy/lcard_e14_140m')
 install_data(source_root + '/deploy/build.py', install_dir : build_dir + '/deploy')
 install_data(source_root + '/deploy/readme.md', install_dir :  build_dir + '/deploy')
 install_data(source_root + '/deploy/.gitignore', install_dir : build_dir)
@@ -68,7 +68,7 @@ install_data(source_root + '/deploy/pyproject.toml', install_dir :  build_dir + 
 py.extension_module(
     'lcard',
     install: true,
-    install_dir : build_dir + '/deploy/stw_probe_lcard',
+    install_dir : build_dir + '/deploy/lcard_e14_140m',
     sources: src_pyd,
     include_directories: inc_dirs,
     dependencies: [lcomp_deps, pybind11_deps, py3_deps]

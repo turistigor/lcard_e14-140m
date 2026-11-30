@@ -1,11 +1,11 @@
 [tool.poetry]
-name = "stw_probe_lcard"
+name = "lcard_e14_140m"
 version = "0.1.0"
 description = ""
 readme = "readme.md"
-authors = ["Igor Mikheichev <i.mikheichev@1440.space>"]
+authors = ["Igor Mikheichev"]
 packages = [
-    { include = 'stw_probe_lcard'},
+    { include = 'lcard_e14-140m'},
 ]
 
 [tool.poetry.build]
@@ -24,12 +24,12 @@ enable = true
 
 [[tool.poetry.source]]
 name = "nexus"
-url = "https://pypi.1440.space/repository/pypi_all/simple"
+url = "..."
 default = true
 secondary = false
 
 [[tool.poetry.source]]
-name = "space"
-url = "https://nexus.1440.space/repository/pypiserver-proxy/"
+name = "..."
+url = "..."
 secondary = true
 

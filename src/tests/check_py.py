@@ -1,4 +1,4 @@
-from stw_probe_lcard.lcard import LcardAdcE14, LcardAdcE14Error, LcardAdcE14Settings, DataAquisitionType, SyncType, SyncSensitivity, SyncMode
+from lcard_e14_140m.lcard import LcardAdcE14, LcardAdcE14Error, LcardAdcE14Settings, DataAquisitionType, SyncType, SyncSensitivity, SyncMode
 
 
 if __name__ == '__main__':

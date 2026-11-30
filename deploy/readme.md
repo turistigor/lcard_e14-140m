@@ -1,1 +1,1 @@
-# Building STW-PROBE-LCARD
+# Building lcard_e14_140m
